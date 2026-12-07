@@ -203,5 +203,51 @@
     "notFound": {
       "title": "Stranica nije pronađena",
       "back": "Početna strana"
+    },
+  "restoration": {
+  "location": "Limarija i farbanje · Beograd",
+  "section": "Popravka automobila",
+  "estimate": "Procena na osnovu fotografija",
+  "call": "Pozovite nas",
+  "process": "Tok popravke",
+  "scroll": "Pomerite nadole",
+  "choose": "Izaberite fazu popravke",
+  "services": "Usluge",
+  "works": "Naši radovi",
+  "contacts": "Kontakt",
+  "menu": "Meni",
+  "close": "Zatvorite meni",
+  "stages": [
+    {
+      "title": "Posle",
+      "accent": "udara.",
+      "detail": "Blatobran je ulubljen, a branik izgreban. Pregledamo oštećenja i dogovaramo obim popravke.",
+      "label": "Oštećenje"
+    },
+    {
+      "title": "Vraćamo",
+      "accent": "oblik.",
+      "detail": "Ispravljamo blatobran i podešavamo zazore oko fara i branika.",
+      "label": "Limarija"
+    },
+    {
+      "title": "Spremno",
+      "accent": "za boju.",
+      "detail": "Brusimo popravljenu površinu i nanosimo podlogu na blatobran i branik.",
+      "label": "Priprema"
+    },
+    {
+      "title": "Boja",
+      "accent": "i lak.",
+      "detail": "Mešamo nijansu prema boji vozila. Bezbojni lak vraća dubinu i sjaj.",
+      "label": "Farbanje"
+    },
+    {
+      "title": "Ponovo",
+      "accent": "na putu.",
+      "detail": "Pod svetlom proveravamo završnu obradu, spojeve i ivice. Automobil je spreman za preuzimanje.",
+      "label": "Završni pregled"
     }
-  }
+  ]
+}
+}

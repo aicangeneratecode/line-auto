@@ -23,7 +23,7 @@ export default function Home() {
       <FAQ />
       <Gallery />
       <Videos />
-      <Contact />
+      <div id="estimate"><Contact /></div>
       <Partners />
     </BackgroundController>
   );

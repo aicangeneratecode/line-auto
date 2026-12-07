@@ -3,7 +3,7 @@
 import { Resend } from 'resend';
 import { COMPANY } from '@/lib/config/company';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+
 
 export async function sendContactForm(formData: FormData) {
   const name = formData.get('name') as string;
@@ -42,6 +42,7 @@ export async function sendContactForm(formData: FormData) {
   );
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: 'LINE AUTO <noreply@line-auto.rs>',
       to: COMPANY.email,

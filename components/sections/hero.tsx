@@ -1,78 +1,110 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { useTranslations, useLocale } from 'next-intl';
-import { ArrowRight, ArrowDown, MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Phone } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { COMPANY } from '@/lib/config/company';
+
+const layers = ['metal', 'primer', 'paint', 'finish'];
+type Stage = { title: string; accent: string; detail: string; label: string };
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
 export function Hero() {
-  const t = useTranslations('hero');
-  const locale = useLocale();
+  const t = useTranslations('restoration');
+  const stages = t.raw('stages') as Stage[];
+  const track = useRef<HTMLElement>(null);
+  const screen = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [loaded, setLoaded] = useState(0);
+  const [ready, setReady] = useState<boolean[]>([]);
+  const [baseReady, setBaseReady] = useState(false);
+
+  // Start with the server-rendered photograph. Each subsequent request is just the repaired panel.
+  useEffect(() => {
+    if (!baseReady || loaded >= layers.length || (loaded > 0 && !ready[loaded - 1])) return;
+    const timer = window.setTimeout(() => setLoaded(loaded + 1), 130);
+    return () => clearTimeout(timer);
+  }, [baseReady, loaded, ready]);
+
+  const setPosition = (position: number) => {
+    const scaled = clamp(position) * layers.length;
+    screen.current?.style.setProperty('--progress', String(position));
+    layers.forEach((_, index) => {
+      screen.current?.style.setProperty('--layer-' + index, String(clamp((scaled - index - 0.22) / 0.56)));
+    });
+    setActive(Math.round(scaled));
+  };
+
+  useEffect(() => {
+    const viewport = screen.current;
+    const section = track.current;
+    if (!section || !viewport) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (reduced.matches) return;
+      const distance = section.offsetHeight - viewport.offsetHeight;
+      if (distance > 0) setPosition(clamp(-section.getBoundingClientRect().top / distance));
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    reduced.addEventListener('change', queue);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      reduced.removeEventListener('change', queue);
+    };
+  }, []);
+
+  const select = (index: number) => {
+    if (!track.current || !screen.current) return;
+    setLoaded(layers.length);
+    const fraction = index / layers.length;
+    setPosition(fraction);
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)').matches) return;
+    window.scrollTo({ top: window.scrollY + track.current.getBoundingClientRect().top +
+      fraction * (track.current.offsetHeight - screen.current.offsetHeight), behavior: 'instant' });
+  };
 
   return (
-    <section className="relative min-h-[75dvh] sm:min-h-[100dvh] flex items-center overflow-hidden bg-secondary hidden md:block">
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero-bg.webp"
-          alt="Кузовной ремонт и покраска автомобилей"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-accent/5 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2 sm:pt-8 sm:pb-6 md:pt-20 md:pb-8">
-        <div className="max-w-2xl max-w-full">
-          <p className="hidden sm:inline-block bg-accent/20 text-accent px-4 py-1 rounded-full text-sm font-semibold backdrop-blur-sm border border-accent/30 mb-4 animate-fade-in-up">
-            {t('badge')}
-          </p>
-
-          <h1
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-white animate-fade-in-up animation-delay-100"
-            dangerouslySetInnerHTML={{ __html: t.raw('title') }}
-          />
-
-          <p className="mt-4 text-base sm:text-lg text-gray-200 leading-relaxed max-w-lg animate-fade-in-up animation-delay-200">
-            {t('description')}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3 sm:gap-4 animate-fade-in-up animation-delay-300">
-            <Link
-              href={`/${locale}#contact`}
-              className="btn-gloss inline-flex items-center justify-center rounded-xl bg-accent text-secondary px-8 py-4 text-lg font-semibold transition-all hover:bg-accent/90 hover:scale-105 shadow-lg shadow-accent/30 group w-full sm:w-auto"
-            >
-              {t('cta')}
-              <ArrowDown className="ml-2 inline-block sm:hidden transition-transform group-hover:translate-y-1" size={20} />
-              <ArrowRight className="ml-2 hidden sm:inline-block transition-transform group-hover:translate-x-1" size={20} />
-            </Link>
-            <Link
-              href={`/${locale}#gallery`}
-              className="inline-flex items-center justify-center rounded-xl border border-white/30 text-white px-8 py-4 text-lg font-medium transition-all hover:bg-white/10 hover:border-white/50 w-full sm:w-auto"
-            >
-              {t('galleryLink')}
-            </Link>
+    <section className="repair-track" ref={track} id="restoration" aria-label={t('section')}>
+      <div className="repair-screen" ref={screen} data-stage={active}>
+        <div className="repair-visual" aria-hidden="true">
+          <Image className="repair-base" alt="" src="/restoration/impact.webp" width={1536} height={1024}
+            unoptimized preload onLoad={() => setBaseReady(true)} />
+          {layers.slice(0, loaded).map((layer, i) => (
+            <Image key={layer} className="repair-panel" alt="" src={'/restoration/' + layer + '.webp'}
+              unoptimized loading="eager" width={704} height={448}
+              style={{ opacity: ready[i] ? 'var(--layer-' + i + ', 0)' : 0 }}
+              onLoad={() => setReady(prev => { const next = [...prev]; next[i] = true; return next; })} />
+          ))}
+        </div>
+        <div className="repair-shade" />
+        <div className="repair-inner page-width">
+          <div className="repair-copy">
+            <p className="kicker"><i />{t('location')}</p>
+            <h1><span>{stages[active].title}</span><em>{stages[active].accent}</em></h1>
+            <p className="repair-detail">{stages[active].detail}</p>
+            <div className="repair-actions">
+              <a className="btn-red" href="#estimate">{t('estimate')} <ArrowUpRight size={17} /></a>
+              <a className="btn-call" href={'tel:' + COMPANY.phoneLink}><Phone size={16} />{t('call')}</a>
+            </div>
+          </div>
+          <div className="repair-control">
+            <div className="rail-top"><span>{t('process')}</span><span className="rail-counter">0{active + 1} <b>/ 05</b></span><span className="scroll-prompt">{t('scroll')} <ArrowDown size={14} /></span></div>
+            <div className="repair-rail" role="group" aria-label={t('choose')}>
+              {stages.map((stage, i) => <button key={stage.label} type="button" aria-pressed={i === active}
+                onClick={() => select(i)} aria-label={(i + 1) + '. ' + stage.label}>
+                <span className="rail-line" /><span className="rail-label">{stage.label}</span></button>)}
+            </div>
           </div>
         </div>
-      </div>
-
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:flex items-center z-20">
-        <Link
-          href={`/${locale}#contact`}
-          className="group bg-black/40 backdrop-blur-sm text-white px-3 py-6 rounded-l-2xl border-l border-t border-b border-white/10 hover:bg-accent/20 hover:border-accent/30 transition-all duration-300 flex flex-col items-center gap-2"
-          style={{ writingMode: 'vertical-rl' }}
-        >
-          <MessageCircle
-            size={18}
-            className="text-accent group-hover:scale-110 transition-transform duration-300"
-          />
-          <span className="text-xs tracking-[0.2em] font-light uppercase">
-            {t('askQuestion')}
-          </span>
-        </Link>
+        <div className="scroll-progress" aria-hidden="true" />
       </div>
     </section>
   );
