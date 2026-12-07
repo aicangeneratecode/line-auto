@@ -26,6 +26,9 @@ importers:
       heic-to:
         specifier: 1.6.7
         version: 1.6.7
+      htmlparser2:
+        specifier: 8.0.2
+        version: 8.0.2
       lucide-react:
         specifier: ^1.23.0
         version: 1.23.0(react@19.2.4)
