@@ -1,177 +1,243 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import works from "@/content/gallery.json";
+import { COMPANY } from "@/lib/config/company";
 
-interface CompareSliderProps {
-  before: string;
-  after: string;
-  alt: string;
-  beforeLabel: string;
-  afterLabel: string;
-}
-
-function CompareSlider({ before, after, alt, beforeLabel, afterLabel }: CompareSliderProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [sliderPosition, setSliderPosition] = useState(50);
-
-  const handleMove = (clientX: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const percent = Math.min(100, Math.max(0, (x / rect.width) * 100));
-    setSliderPosition(percent);
-  };
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const onMove = (event: MouseEvent) => handleMove(event.clientX);
-    const onUp = () => {
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
-    };
-    document.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseup', onUp);
-  };
-
-  const handleTouchStart = () => {
-    const onMove = (event: TouchEvent) => {
-      const touch = event.touches[0];
-      if (touch) handleMove(touch.clientX);
-    };
-    const onEnd = () => {
-      document.removeEventListener('touchmove', onMove);
-      document.removeEventListener('touchend', onEnd);
-    };
-    document.addEventListener('touchmove', onMove);
-    document.addEventListener('touchend', onEnd);
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      className="relative aspect-[7/5] overflow-hidden rounded-2xl bg-gray-200 shadow-xl select-none transition-transform duration-300 hover:scale-[1.02]"
-    >
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 0 0 ${sliderPosition}%)` }}>
-        <Image src={after} alt={`${alt} после`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-      </div>
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}>
-        <Image src={before} alt={`${alt} до`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
-      </div>
-      <div
-        className="absolute top-0 bottom-0 w-[2px] bg-white cursor-ew-resize shadow-lg"
-        style={{ left: `${sliderPosition}%` }}
-        onMouseDown={handleMouseDown}
-        onTouchStart={handleTouchStart}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-12 sm:h-12 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-xl border border-white/50">
-          <span className="text-gray-900 font-bold text-lg tracking-tight">‹ ›</span>
-        </div>
-      </div>
-      <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/50 text-white text-xs backdrop-blur-sm">
-        {beforeLabel}
-      </div>
-      <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/50 text-white text-xs backdrop-blur-sm">
-        {afterLabel}
-      </div>
-    </div>
-  );
-}
-
+type Language = "ru" | "sr";
+type Text = Record<Language, string>;
+type Photo = {
+  id: number;
+  src: string;
+  width: number;
+  height: number;
+  stage: string | null;
+  caption: string;
+};
+type Work = {
+  id: string;
+  href: string;
+  title: Text;
+  description: Text;
+  cover: number;
+  photos: Photo[];
+};
+const portfolio: Work[] = works;
 export function Gallery() {
-  const t = useTranslations('gallery');
-  const items = t.raw('items') as Array<{
-    alt: string;
-    before: string;
-    after: string;
-  }>;
-  const [activeIndex, setActiveIndex] = useState(0);
-  const beforeLabel = t('before');
-  const afterLabel = t('after');
-
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
-  };
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % items.length);
-  };
-
+  const t = useTranslations("workshop");
+  const locale = useLocale() as Language;
+  const [open, setOpen] = useState<{ work: number; photo: number } | null>(
+    null,
+  );
+  const dialog = useRef<HTMLDialogElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const section = useRef<HTMLDivElement>(null);
+  const work = open && portfolio[open.work];
+  const photo = open && work?.photos[open.photo];
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (!isOpen || !dialog.current) return;
+    const el = dialog.current;
+    el.showModal();
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = previous;
+      el.close();
+    };
+  }, [isOpen]);
+  const move = (by: number) =>
+    setOpen(
+      (prev) =>
+        prev && {
+          ...prev,
+          photo:
+            (prev.photo + by + portfolio[prev.work].photos.length) %
+            portfolio[prev.work].photos.length,
+        },
+    );
   return (
-    <section id="gallery" className="py-16 md:py-20 lg:pt-14 pb-6 bg-secondary text-white relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.04] bg-grid-pattern"
-        style={{
-          maskImage: 'radial-gradient(circle at 70% 30%, black 40%, transparent 80%)',
-          WebkitMaskImage: 'radial-gradient(circle at 70% 30%, black 40%, transparent 80%)',
-        }}
-      />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex px-4 py-1 rounded-full text-sm font-semibold bg-accent/20 text-accent border border-accent/30">
-            {t('badge')}
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold">{t('title')}</h2>
-          <p className="text-gray-300 text-lg">{t('subtitle')}</p>
+    <section className="folio page-width section-pad" id="gallery">
+      <div className="section-top">
+        <div>
+          <p className="section-label">{t("portfolioLabel")}</p>
+          <h2 className="display-heading">
+            {t("portfolioTitle")} <em>{t("portfolioAccent")}</em>
+          </h2>
         </div>
-
-        <div className="hidden md:grid grid-cols-3 gap-4 md:gap-8 mt-12">
-          {items.map((item, index) => (
-            <CompareSlider
-              key={index}
-              before={item.before}
-              after={item.after}
-              alt={item.alt}
-              beforeLabel={beforeLabel}
-              afterLabel={afterLabel}
-            />
-          ))}
-        </div>
-
-        <div className="md:hidden mt-8">
-          <CompareSlider
-            before={items[activeIndex].before}
-            after={items[activeIndex].after}
-            alt={items[activeIndex].alt}
-            beforeLabel={beforeLabel}
-            afterLabel={afterLabel}
-          />
-
-          <div className="flex items-center justify-center gap-4 mt-4">
-            <button
-              onClick={goPrev}
-              className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-accent/30 transition-all duration-300"
-              aria-label="Предыдущий"
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <div className="flex gap-2">
-              {items.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                    idx === activeIndex ? 'bg-accent w-6' : 'bg-white/40'
-                  }`}
-                  aria-label={`Перейти к слайду ${idx + 1}`}
+        <a
+          className="under-link"
+          href={COMPANY.telegram}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t("channel")} <ArrowUpRight size={16} />
+        </a>
+      </div>
+      <div className="work-grid" ref={section}>
+        {portfolio.map((item, i) => {
+          const cover = item.photos.find((p) => p.id === item.cover)!;
+          return (
+            <article className="work-card" key={item.id}>
+              <button
+                className="work-open"
+                type="button"
+                onClick={() => setOpen({ work: i, photo: 0 })}
+                aria-label={t("viewWork") + " · " + item.title[locale]}
+              >
+                <Image
+                  src={cover.src}
+                  alt={item.title[locale]}
+                  width={cover.width}
+                  height={cover.height}
+                  sizes="(max-width:720px) 82vw, 32vw"
                 />
-              ))}
+                <span className="work-count">
+                  {item.photos.length} {t("photos")}
+                </span>
+                <span className="expand">
+                  <Expand size={17} />
+                </span>
+              </button>
+              <h3>
+                <button
+                  type="button"
+                  onClick={() => setOpen({ work: i, photo: 0 })}
+                >
+                  {item.title[locale]}
+                </button>
+              </h3>
+              <p>{item.description[locale]}</p>
+              <a
+                className="work-source"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t("original")} <ArrowUpRight size={13} />
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <div className="swipe-nav">
+        <button
+          type="button"
+          aria-label={t("previous")}
+          onClick={() =>
+            section.current?.scrollBy({
+              left:
+                -(section.current.firstElementChild?.clientWidth ?? 250) - 14,
+            })
+          }
+        >
+          <ArrowLeft size={17} />
+        </button>
+        <button
+          type="button"
+          aria-label={t("next")}
+          onClick={() =>
+            section.current?.scrollBy({
+              left:
+                (section.current.firstElementChild?.clientWidth ?? 250) + 14,
+            })
+          }
+        >
+          <ArrowRight size={17} />
+        </button>
+      </div>
+      {open && work && photo && (
+        <dialog
+          ref={dialog}
+          className="lightbox"
+          aria-labelledby="gallery-title"
+          onCancel={() => setOpen(null)}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setOpen(null);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              move(e.key === "ArrowRight" ? 1 : -1);
+            }
+          }}
+        >
+          <div className="light-tools">
+            <div>
+              <h3 id="gallery-title">{work.title[locale]}</h3>
+              <span aria-live="polite">
+                {open.photo + 1} / {work.photos.length}
+                {photo.stage ? " · " + t(photo.stage) : ""}
+              </span>
             </div>
-
             <button
-              onClick={goNext}
-              className="w-10 h-10 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-accent/30 transition-all duration-300"
-              aria-label="Следующий"
+              type="button"
+              autoFocus
+              aria-label={t("close")}
+              onClick={() => setOpen(null)}
             >
-              <ChevronRight size={20} />
+              <X />
             </button>
           </div>
-        </div>
-      </div>
+          <div
+            className="light-image"
+            onTouchStart={(e) => {
+              swipe.current = {
+                x: e.touches[0].clientX,
+                y: e.touches[0].clientY,
+              };
+            }}
+            onTouchEnd={(e) => {
+              if (!swipe.current) return;
+              const dx = e.changedTouches[0].clientX - swipe.current.x,
+                dy = e.changedTouches[0].clientY - swipe.current.y;
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy))
+                move(dx < 0 ? 1 : -1);
+              swipe.current = null;
+            }}
+          >
+            <Image
+              unoptimized
+              key={photo.src}
+              src={photo.src}
+              alt={work.title[locale] + " · " + (open.photo + 1)}
+              width={photo.width}
+              height={photo.height}
+            />
+          </div>
+          <div className="light-bottom">
+            <button
+              type="button"
+              aria-label={t("previous")}
+              onClick={() => move(-1)}
+            >
+              <ArrowLeft />
+            </button>
+            <a
+              href={
+                work.href.split("/").slice(0, -1).join("/") +
+                "/" +
+                photo.id +
+                "?single"
+              }
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("original")} <ArrowUpRight size={15} />
+            </a>
+            <button
+              type="button"
+              aria-label={t("next")}
+              onClick={() => move(1)}
+            >
+              <ArrowRight />
+            </button>
+          </div>
+        </dialog>
+      )}
     </section>
   );
 }

@@ -219,8 +219,8 @@
   "close": "Zatvorite meni",
   "stages": [
     {
-      "title": "Posle",
-      "accent": "udara.",
+      "title": "Posle udara?",
+      "accent": "Sredićemo.",
       "detail": "Blatobran je ulubljen, a branik izgreban. Pregledamo oštećenja i dogovaramo obim popravke.",
       "label": "Oštećenje"
     },
@@ -249,5 +249,20 @@
       "label": "Završni pregled"
     }
   ]
+},
+  "workshop": {
+  "before": "Pre popravke",
+  "portfolioLabel": "Galerija",
+  "portfolioTitle": "Naši",
+  "portfolioAccent": "radovi.",
+  "channel": "Kanal radionice",
+  "viewWork": "Pogledajte rad",
+  "photos": "foto",
+  "original": "Objava na Telegramu",
+  "previous": "Prethodna fotografija",
+  "next": "Sledeća fotografija",
+  "close": "Zatvorite",
+  "process": "Tokom popravke",
+  "after": "Posle popravke"
 }
 }

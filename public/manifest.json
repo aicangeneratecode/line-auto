@@ -5,7 +5,7 @@
     "start_url": "/ru",
     "display": "standalone",
     "background_color": "#000000",
-    "theme_color": "#f97316",
+    "theme_color": "#160122",
     "icons": [
       {
         "src": "/icons/icon-192.png",

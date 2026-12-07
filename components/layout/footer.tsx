@@ -43,11 +43,11 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2 py-1">
                 <MapPin size={16} className="text-primary flex-shrink-0" />
-                <span>{COMPANY.address}</span>
+                <span>{locale === 'sr' ? 'Bore Stankovića 6lj, 11030 Beograd' : COMPANY.address}</span>
               </li>
               <li className="flex items-center gap-2 py-1">
                 <Clock size={16} className="text-primary flex-shrink-0" />
-                <span>{COMPANY.workingHours}</span>
+                <span>{locale === 'sr' ? 'Pon–sub · 09:00–18:00' : COMPANY.workingHours}</span>
               </li>
             </ul>
           </div>

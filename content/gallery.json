@@ -1,0 +1,125 @@
+[
+  {
+    "id": "3923430698:21",
+    "channelId": "3923430698",
+    "post": 21,
+    "href": "https://t.me/Line_Auto_LimarLab/21",
+    "title": {
+      "ru": "Volvo · заднее крыло",
+      "sr": "Volvo · zadnji blatobran"
+    },
+    "description": {
+      "ru": "Восстановление заднего крыла и двери. На снимках виден подготовленный участок и тот же кузов после окраски.",
+      "sr": "Popravka zadnjeg blatobrana i vrata. Na fotografijama se vide priprema površine i vozilo posle farbanja."
+    },
+    "cover": 22,
+    "photos": [
+      {
+        "id": 13,
+        "src": "/works/3923430698/13-7d0661acfc43.webp",
+        "width": 800,
+        "height": 602,
+        "stage": "process",
+        "caption": ""
+      },
+      {
+        "id": 21,
+        "src": "/works/3923430698/21-378231cc8f26.webp",
+        "width": 800,
+        "height": 602,
+        "stage": "after",
+        "caption": ""
+      },
+      {
+        "id": 22,
+        "src": "/works/3923430698/22-d6d4b2e3eb34.webp",
+        "width": 800,
+        "height": 602,
+        "stage": "after",
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "3923430698:25",
+    "channelId": "3923430698",
+    "post": 25,
+    "href": "https://t.me/Line_Auto_LimarLab/25",
+    "title": {
+      "ru": "Крышка багажника",
+      "sr": "Poklopac prtljažnika"
+    },
+    "description": {
+      "ru": "Следы коррозии на крышке багажника. Общий план и крупные кадры показывают участки вокруг креплений и кромки.",
+      "sr": "Tragovi korozije na poklopcu prtljažnika. Na detaljima se vide oštećenja oko nosača i duž ivice."
+    },
+    "cover": 27,
+    "photos": [
+      {
+        "id": 27,
+        "src": "/works/3923430698/27-0551a7cef11f.webp",
+        "width": 800,
+        "height": 602,
+        "stage": null,
+        "caption": ""
+      },
+      {
+        "id": 25,
+        "src": "/works/3923430698/25-c7cd48aa1f40.webp",
+        "width": 800,
+        "height": 602,
+        "stage": null,
+        "caption": ""
+      },
+      {
+        "id": 26,
+        "src": "/works/3923430698/26-3833a0131e38.webp",
+        "width": 800,
+        "height": 602,
+        "stage": null,
+        "caption": ""
+      },
+      {
+        "id": 28,
+        "src": "/works/3923430698/28-1603e05ea340.webp",
+        "width": 800,
+        "height": 602,
+        "stage": null,
+        "caption": ""
+      }
+    ]
+  },
+  {
+    "id": "3923430698:52",
+    "channelId": "3923430698",
+    "post": 52,
+    "href": "https://t.me/Line_Auto_LimarLab/52",
+    "title": {
+      "ru": "Подготовка заднего крыла",
+      "sr": "Priprema zadnjeg blatobrana"
+    },
+    "description": {
+      "ru": "Перед окраской детали закрыты бумагой. На двух снимках из мастерской видны границы подготовленной поверхности.",
+      "sr": "Pre farbanja zaštitili smo okolne delove papirom. Na dva snimka iz radionice vidi se pripremljena površina."
+    },
+    "cover": 53,
+    "photos": [
+      {
+        "id": 52,
+        "src": "/works/3923430698/52-b71f682025aa.webp",
+        "width": 602,
+        "height": 800,
+        "stage": null,
+        "caption": ""
+      },
+      {
+        "id": 53,
+        "src": "/works/3923430698/53-10051e4fe45f.webp",
+        "width": 602,
+        "height": 800,
+        "stage": null,
+        "caption": ""
+      }
+    ]
+  }
+]

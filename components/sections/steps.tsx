@@ -31,10 +31,9 @@ export function Steps() {
 
   return (
     <section
-      id="steps"
       data-section="steps"
       ref={containerRef}
-      className="relative bg-secondary text-white py-16 md:py-24 lg:pb-16 -mt-20 overflow-hidden"
+      className="relative bg-secondary text-white py-16 md:py-24 lg:pb-16  overflow-hidden"
     >
       <div
         className="absolute inset-0 opacity-[0.04] bg-grid-pattern"

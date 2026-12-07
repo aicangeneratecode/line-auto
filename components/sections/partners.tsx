@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Shield, Clock, Users } from 'lucide-react';
 import Image from 'next/image';
 import { sendPartnerForm } from '@/app/actions/partner';
@@ -14,6 +14,7 @@ const iconMap = {
 
 export function Partners() {
   const t = useTranslations('partners');
+  const sr = useLocale() === 'sr';
   const benefits = t.raw('benefits') as Array<{ icon: keyof typeof iconMap; text: string }>;
 
   const [isChecked, setIsChecked] = useState(false);
@@ -24,7 +25,7 @@ export function Partners() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!isChecked) {
-      setStatusMessage('Please confirm your consent.');
+      setStatusMessage(sr ? 'Potvrdite saglasnost.' : 'Подтвердите согласие.');
       setStatus('error');
       return;
     }
@@ -36,10 +37,10 @@ export function Partners() {
 
     if (result.error) {
       setStatus('error');
-      setStatusMessage(result.error);
+      setStatusMessage(sr ? 'Slanje nije uspelo. Pokušajte ponovo ili nas pozovite.' : 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните.');
     } else if (result.success) {
       setStatus('success');
-      setStatusMessage(result.success);
+      setStatusMessage(sr ? 'Upit je poslat.' : 'Заявка отправлена.');
       formRef.current?.reset();
       setIsChecked(false);
       setTimeout(() => {
@@ -56,7 +57,7 @@ export function Partners() {
       className="relative py-16 md:py-24 lg:py-32 text-white overflow-hidden bg-black"
     >
       <div className="absolute inset-0 z-0 opacity-20">
-        <Image src="/images/partner-bg.webp" alt="Сотрудничество" fill className="object-cover" />
+        <Image src="/images/partner-bg.webp" alt={sr ? 'Saradnja' : 'Сотрудничество'} fill className="object-cover" />
       </div>
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
 
@@ -86,7 +87,7 @@ export function Partners() {
 
             <div className="hidden md:block mt-8 p-4 border border-white/10 rounded-2xl bg-white/5 backdrop-blur-sm">
               <p className="text-sm text-gray-300">
-                <span className="font-semibold text-white">Quality guarantee:</span> {t('guarantee')}
+                <span className="font-semibold text-white">{sr ? 'Garancija' : 'Гарантия'}</span> {t('guarantee')}
               </p>
             </div>
           </div>

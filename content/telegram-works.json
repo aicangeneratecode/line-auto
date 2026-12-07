@@ -1,0 +1,101 @@
+{
+  "channelId": "3923430698",
+  "username": "Line_Auto_LimarLab",
+  "works": [
+    {
+      "post": 21,
+      "cover": 22,
+      "title": {
+        "ru": "Volvo · заднее крыло",
+        "sr": "Volvo · zadnji blatobran"
+      },
+      "description": {
+        "ru": "Восстановление заднего крыла и двери. На снимках виден подготовленный участок и тот же кузов после окраски.",
+        "sr": "Popravka zadnjeg blatobrana i vrata. Na fotografijama se vide priprema površine i vozilo posle farbanja."
+      },
+      "photos": [
+        {
+          "id": 13,
+          "stage": "process"
+        },
+        {
+          "id": 21,
+          "stage": "after"
+        },
+        {
+          "id": 22,
+          "stage": "after"
+        }
+      ]
+    },
+    {
+      "post": 25,
+      "cover": 27,
+      "title": {
+        "ru": "Крышка багажника",
+        "sr": "Poklopac prtljažnika"
+      },
+      "description": {
+        "ru": "Следы коррозии на крышке багажника. Общий план и крупные кадры показывают участки вокруг креплений и кромки.",
+        "sr": "Tragovi korozije na poklopcu prtljažnika. Na detaljima se vide oštećenja oko nosača i duž ivice."
+      },
+      "photos": [
+        {
+          "id": 27
+        },
+        {
+          "id": 25
+        },
+        {
+          "id": 26
+        },
+        {
+          "id": 28
+        }
+      ]
+    },
+    {
+      "post": 52,
+      "cover": 53,
+      "title": {
+        "ru": "Подготовка заднего крыла",
+        "sr": "Priprema zadnjeg blatobrana"
+      },
+      "description": {
+        "ru": "Перед окраской детали закрыты бумагой. На двух снимках из мастерской видны границы подготовленной поверхности.",
+        "sr": "Pre farbanja zaštitili smo okolne delove papirom. Na dva snimka iz radionice vidi se pripremljena površina."
+      },
+      "photos": [
+        {
+          "id": 52
+        },
+        {
+          "id": 53
+        }
+      ]
+    }
+  ],
+  "review": [
+    {
+      "posts": [
+        25,
+        29
+      ],
+      "note": "Проверить, относится ли готовый автомобиль к этой крышке багажника."
+    },
+    {
+      "posts": [
+        49,
+        52
+      ],
+      "note": "Проверить, одна ли это машина. В галерее опубликован только альбом 52."
+    },
+    {
+      "posts": [
+        64,
+        68
+      ],
+      "note": "Проверить связь двух альбомов с красным автомобилем до публикации."
+    }
+  ]
+}

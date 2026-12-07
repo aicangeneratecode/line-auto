@@ -91,7 +91,7 @@ export function Hero() {
             <h1><span>{stages[active].title}</span><em>{stages[active].accent}</em></h1>
             <p className="repair-detail">{stages[active].detail}</p>
             <div className="repair-actions">
-              <a className="btn-red" href="#estimate">{t('estimate')} <ArrowUpRight size={17} /></a>
+              <a className="btn-primary" href="#estimate">{t('estimate')} <ArrowUpRight size={17} /></a>
               <a className="btn-call" href={'tel:' + COMPANY.phoneLink}><Phone size={16} />{t('call')}</a>
             </div>
           </div>

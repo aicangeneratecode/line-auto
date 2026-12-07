@@ -5,6 +5,7 @@ import { locales } from '@/i18n/config';
 import { hasLocale } from 'next-intl';
 import '../globals.css';
 import '../restoration.css';
+import '../workshop.css';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { COMPANY } from '@/lib/config/company';
@@ -64,7 +65,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
     <html lang={locale === 'sr' ? 'sr-Latn' : 'ru'}>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#101011" />
+        <meta name="theme-color" content="#160122" />
       </head>
 
       <body>
