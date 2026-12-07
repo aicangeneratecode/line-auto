@@ -36,6 +36,28 @@ async function loadFeed(before?: number, signal?: AbortSignal): Promise<Feed> {
   if (!response.ok) throw new Error("Feed unavailable");
   return response.json();
 }
+function GalleryVideo({ photo, work, locale }: { photo: Photo; work: Work; locale: Language }) {
+  const [src, setSrc] = useState(photo.playback);
+  const [unavailable, setUnavailable] = useState(!photo.playback);
+  const [attempt, setAttempt] = useState(0);
+  const tried = useRef(false);
+  async function renew() {
+    if (tried.current) { setUnavailable(true); return; }
+    tried.current = true;
+    try {
+      const response = await fetch(`/api/gallery/video?post=${work.post}&media=${photo.id}`, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      setSrc((await response.json()).src);
+      setAttempt(1);
+    } catch { setUnavailable(true); }
+  }
+  if (!unavailable) return <video key={attempt} controls playsInline preload="metadata" poster={photo.src || undefined} src={src} onError={renew} />;
+  return <a className="video-original" href={work.href.replace(/\/\d+$/, "/" + photo.id) + "?single"} target="_blank" rel="noreferrer">
+    {photo.src && <Image unoptimized src={photo.src} alt="" width={450} height={800} />}
+    <span>{locale === "ru" ? "Смотреть в Telegram" : "Pogledaj u Telegramu"} ↗</span>
+  </a>;
+}
+
 export function Gallery() {
   const t = useTranslations("workshop");
   const locale = useLocale() as Language;
@@ -111,13 +133,14 @@ export function Gallery() {
       <div className="work-grid" ref={section}>
         {portfolio.map((item) => {
           const cover = item.photos.find((p) => p.id === item.cover)!;
+          const externalOnly = item.photos.length === 1 && cover.video && !cover.playback;
+          const MediaButton = externalOnly ? "a" : "button";
           return (
-            <article className="work-card" key={item.id}>
-              <button
+            <article className={cover.video ? "work-card work-card-video" : "work-card"} key={item.id}>
+              <MediaButton
                 className="work-open"
-                type="button"
-                onClick={() => setOpen({ work: item.id, photo: 0 })}
-                aria-label={t("viewWork") + " · " + item.title[locale]}
+                {...(externalOnly ? { href: item.href, target: "_blank", rel: "noreferrer" } : { type: "button" as const, onClick: () => setOpen({ work: item.id, photo: 0 }) })}
+                aria-label={(externalOnly ? t("original") : t("viewWork")) + " · " + item.title[locale]}
               >
                 {cover.src ? <Image
                   unoptimized={item.live}
@@ -128,14 +151,14 @@ export function Gallery() {
                   sizes="(max-width:720px) 82vw, 32vw"
                 /> : <span>{item.title[locale]}</span>}
                 <span className="work-count">
-                  {item.photos.some(p => p.video) ? (locale === "ru" ? "Видео" : "Video") : item.photos.length + " " + t("photos")}
+                  {externalOnly ? (locale === "ru" ? "Смотреть в Telegram ↗" : "Pogledaj u Telegramu ↗") : item.photos.some(p => p.video) ? (locale === "ru" ? "Видео" : "Video") : item.photos.length + " " + t("photos")}
                 </span>
                 <span className="expand">
                   <Expand size={17} />
                 </span>
-              </button>
+              </MediaButton>
               <h3>
-                {item.live ? <button type="button" onClick={() => setOpen({ work: item.id, photo: 0 })}>{item.title[locale]}</button> : <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>}
+                {externalOnly ? <a href={item.href} target="_blank" rel="noreferrer">{item.title[locale]}</a> : item.live ? <button type="button" onClick={() => setOpen({ work: item.id, photo: 0 })}>{item.title[locale]}</button> : <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>}
               </h3>
               <p>{item.description[locale]}</p>
               <a
@@ -229,8 +252,8 @@ export function Gallery() {
               swipe.current = null;
             }}
           >
-            {photo.video && photo.playback ? <video key={photo.id} controls playsInline preload="metadata" poster={photo.src || undefined} src={photo.playback} />
-            : photo.video || !photo.src ? <a href={work.href} target="_blank" rel="noreferrer">{locale === "ru" ? "Открыть в Telegram" : "Otvori u Telegramu"}</a>
+            {photo.video ? <GalleryVideo key={photo.id} photo={photo} work={work} locale={locale} />
+            : !photo.src ? <a href={work.href} target="_blank" rel="noreferrer">{locale === "ru" ? "Открыть в Telegram" : "Otvori u Telegramu"}</a>
             : <Image
               unoptimized
               key={photo.src}
