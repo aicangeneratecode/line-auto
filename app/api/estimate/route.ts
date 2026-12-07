@@ -1,3 +1,5 @@
+import { Resend } from "resend";
+import { COMPANY } from "@/lib/config/company";
 import sharp from "sharp";
 import { createHash } from "node:crypto";
 export const runtime = "nodejs";
@@ -43,10 +45,8 @@ export async function POST(req: Request) {
   if (rate.count >= 5) return reply("rate", 429);
   rate.count++;
   requests.set(address, rate);
-  const token = process.env.TELEGRAM_BOT_TOKEN,
-    chat = process.env.TELEGRAM_LEADS_CHAT_ID;
-  if (!token || !chat || !/^-[0-9]+$/.test(chat))
-    return reply("unavailable", 503);
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return reply("unavailable", 503);
   if (
     !req.headers.get("content-type")?.startsWith("multipart/form-data") ||
     !req.body
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       return reply("invalid", 400);
     const files = data.getAll("photos");
     if (files.length > 5) return reply("invalid", 400);
-    const images: Blob[] = [];
+    const images: Buffer[] = [];
     for (const file of files) {
       if (
         typeof file === "string" ||
@@ -108,27 +108,11 @@ export async function POST(req: Request) {
           })
           .jpeg({ quality: 87 })
           .toBuffer();
-        images.push(new Blob([new Uint8Array(clean)], { type: "image/jpeg" }));
+        images.push(clean);
       } catch {
         return reply("invalid", 400);
       }
     }
-    const api = "https://api.telegram.org/bot" + token + "/";
-    const target = await fetch(api + "getChat", {
-      method: "POST",
-      body: new URLSearchParams({ chat_id: chat }),
-      signal: AbortSignal.timeout(6000),
-      cache: "no-store",
-    });
-    const dest = await target.json();
-    if (
-      !dest.ok ||
-      String(dest.result?.id) !== chat ||
-      !["group", "supergroup"].includes(dest.result.type) ||
-      dest.result.username ||
-      dest.result.active_usernames?.length
-    )
-      return reply("unavailable", 503);
     const caption = [
       "Line Auto · " + id.slice(0, 8),
       "Контакт: " + fields.contact,
@@ -138,60 +122,22 @@ export async function POST(req: Request) {
     ]
       .filter(Boolean)
       .join("\n");
-    const body = new FormData();
-    body.set("chat_id", chat);
-    body.set("protect_content", "true");
-    let method = "sendMessage";
-    if (images.length === 0) body.set("text", caption);
-    else if (images.length === 1) {
-      method = "sendPhoto";
-      body.set("photo", images[0], "damage.jpg");
-      body.set("caption", caption);
-    } else {
-      method = "sendMediaGroup";
-      body.set(
-        "media",
-        JSON.stringify(
-          images.map((image, i) => {
-            body.set("photo" + i, image, "damage-" + (i + 1) + ".jpg");
-            return {
-              type: "photo",
-              media: "attach://photo" + i,
-              ...(i === 0 ? { caption } : {}),
-            };
-          }),
-        ),
-      );
-    }
     dispatched = true;
-    const response = await fetch(api + method, {
-      method: "POST",
-      body,
-      signal: AbortSignal.timeout(20000),
-      cache: "no-store",
-    });
-    const json = await response.json();
-    if (json.ok === false) {
+    const { data: message, error } = await new Resend(apiKey).emails.send({
+      from: process.env.ESTIMATE_FROM_EMAIL || "Line Auto <noreply@lineauto.rs>",
+      to: [COMPANY.email],
+      subject: "Line Auto · Заявка на оценку ремонта " + id.slice(0, 8),
+      text: caption,
+      attachments: images.map((content, index) => ({
+        filename: `damage-${index + 1}.jpg`,
+        content,
+      })),
+    }, { idempotencyKey: "estimate-" + id });
+    if (error) {
       dispatched = false;
       return reply("delivery", 502);
     }
-    const messages: {
-      message_id?: number;
-      chat?: { id: number };
-      photo?: unknown[];
-    }[] = Array.isArray(json.result) ? json.result : [json.result];
-    if (
-      !response.ok ||
-      !json.ok ||
-      messages.length !== Math.max(1, images.length) ||
-      !messages.every(
-        (m) =>
-          m?.message_id &&
-          String(m.chat?.id) === chat &&
-          (images.length === 0 || m.photo?.length),
-      )
-    )
-      throw Error("Unconfirmed delivery");
+    if (!message?.id) throw Error("Unconfirmed email");
     receipts.set(key, { state: "sent", until: now + 3600000 });
     return reply("sent", 200);
   } catch {

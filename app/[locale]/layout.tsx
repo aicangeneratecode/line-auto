@@ -103,6 +103,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                 },
                 url: `https://lineauto.rs/${locale}`,
                 priceRange: '$$',
+                logo: 'https://lineauto.rs/brand/line-auto.webp',
                 image: 'https://lineauto.rs/og-image.jpg',
               }),
             }}

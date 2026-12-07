@@ -13,6 +13,7 @@ export function Contact() {
     [busy, setBusy] = useState(false),
     [status, setStatus] = useState(""),
     [photoError, setPhotoError] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const attachments = useRef<Attachment[]>([]),
     lock = useRef(false),
     ticket = useRef("");
@@ -54,6 +55,16 @@ export function Contact() {
       lock.current = false;
       setBusy(false);
     }
+  };
+  const draft = () => {
+    const data = new FormData(formRef.current!);
+    const fields = [
+      ["name", l("Имя", "Ime")], ["contact", l("Контакт", "Kontakt")],
+      ["car", l("Автомобиль", "Vozilo")], ["description", l("Повреждение", "Oštećenje")],
+    ];
+    return [l("Заявка на оценку ремонта", "Upit za procenu popravke"),
+      ...fields.filter(([key]) => data.get(key)).map(([key, label]) => label + ": " + data.get(key))
+    ].join("\n");
   };
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -110,7 +121,7 @@ export function Contact() {
               <ArrowUpRight size={16} />
             </a>
           </div>
-          <form onSubmit={submit} onChange={edit}>
+          <form ref={formRef} onSubmit={submit} onChange={edit}>
             <fieldset disabled={busy}>
               <div className="form-grid">
                 <label>
@@ -202,16 +213,30 @@ export function Contact() {
                   "Saglasan sam da se moji podaci koriste za odgovor na upit.",
                 )}
               </label>
+              <div className="estimate-actions">
               <button className="btn-primary" type="submit">
                 {busy
                   ? l("Обработка…", "Obrada…")
-                  : l("Отправить заявку", "Pošaljite upit")}
+                  : l("Отправить на почту", "Pošaljite e-poštom")}
                 <ArrowUpRight size={17} />
               </button>
+              <a className="btn-call" href="https://t.me/odin_srb" target="_blank" rel="noopener noreferrer"
+                onClick={e => {
+                  if (busy || !formRef.current?.reportValidity()) { e.preventDefault(); return; }
+                  e.currentTarget.href = "https://t.me/odin_srb?text=" + encodeURIComponent(draft());
+                }}>{l("Отправить в Telegram", "Pošaljite u Telegram")} <ArrowUpRight size={16} /></a>
+              </div>
+              {photos.length > 0 && <small>{l("Для отправки через Telegram прикрепите фото в чате.", "Za slanje preko Telegrama dodajte fotografije u četu.")}</small>}
             </fieldset>
             <p aria-live="polite" className="form-status">
               {status === "sent"
                 ? l("Заявка отправлена.", "Upit je poslat.")
+                : status === "unavailable" || status === "delivery"
+                  ? <>{l("Откройте письмо и отправьте его из своей почты.", "Otvorite poruku i pošaljite je iz svoje mejl aplikacije.")}{" "}
+                    {photos.length > 0 && l("Прикрепите фото к письму. ", "Dodajte fotografije kao prilog. ")}
+                    <a href={"mailto:" + COMPANY.email} onClick={e => {
+                      e.currentTarget.href = "mailto:" + COMPANY.email + "?subject=Line%20Auto&body=" + encodeURIComponent(draft());
+                    }}>{l("Открыть письмо", "Otvorite mejl")}</a></>
                 : status === "rate"
                   ? l(
                       "Слишком много попыток. Попробуйте через 10 минут или позвоните.",
