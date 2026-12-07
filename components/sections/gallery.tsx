@@ -19,6 +19,7 @@ type Photo = {
 };
 type Work = {
   id: string;
+  post: number;
   href: string;
   title: Text;
   description: Text;
@@ -103,12 +104,7 @@ export function Gallery() {
                 </span>
               </button>
               <h3>
-                <button
-                  type="button"
-                  onClick={() => setOpen({ work: i, photo: 0 })}
-                >
-                  {item.title[locale]}
-                </button>
+                <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>
               </h3>
               <p>{item.description[locale]}</p>
               <a

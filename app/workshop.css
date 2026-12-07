@@ -642,3 +642,14 @@
   .estimate-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
   .estimate-section .estimate-actions > * { min-width:0; min-height:44px; padding:10px 6px; gap:6px; white-space:nowrap; }
 }
+
+.service-grid h3 a::after { content:""; position:absolute; inset:0; }
+.service-grid h3 a:hover,.work-card h3 a:hover { text-decoration:underline; }
+.detail-page { padding-block:calc(var(--head-h) + 36px) 68px; }
+.detail-page h1 { margin:24px 0; max-width:20ch; }
+.detail-page p { max-width:68ch; line-height:1.6; }
+.detail-page h2 { font-size:clamp(20px,2vw,28px); margin:22px 0 6px; font-weight:650; }
+.detail-grid,.detail-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,3vw,42px); margin-block:24px; align-items:start; }
+.detail-grid img,.detail-photos img { width:100%; height:auto; border-radius:7px; }
+.detail-page .btn-primary { display:flex; width:fit-content; margin:24px 0 10px; }
+@media(max-width:720px) { .detail-grid,.detail-photos { grid-template-columns:1fr; } }

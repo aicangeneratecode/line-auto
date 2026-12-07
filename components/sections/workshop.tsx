@@ -2,38 +2,10 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { PaintScene } from "./paint-scene";
 
-const services = [
-  [
-    "Кузовной ремонт",
-    "Limarski radovi",
-    "Восстанавливаем форму деталей и геометрию кузова.",
-    "Ispravljamo oštećene delove i vraćamo geometriju karoserije.",
-    "/shop/body.webp",
-  ],
-  [
-    "Подбор цвета",
-    "Mešanje boje",
-    "Подбираем оттенок в собственной лаборатории.",
-    "U našoj laboratoriji mešamo nijansu prema boji vozila.",
-    "/images/car_paint2.webp",
-  ],
-  [
-    "Ремонт бамперов",
-    "Popravka branika",
-    "Ремонтируем и окрашиваем повреждённый пластик.",
-    "Popravljamo i farbamo oštećene plastične delove.",
-    "/images/after-bumper.webp",
-  ],
-  [
-    "Полировка",
-    "Poliranje",
-    "Доводим покрытие до ровного блеска.",
-    "Završnom obradom vraćamo sjaj laku.",
-    "/images/step-8.webp",
-  ],
-];
+import { services } from "@/content/services";
 export function Workshop() {
-  const sr = useLocale() === "sr";
+  const lang = useLocale() === "sr" ? "sr" : "ru";
+  const sr = lang === "sr";
   return (
     <>
       <section className="page-width section-pad" id="about">
@@ -46,17 +18,17 @@ export function Workshop() {
         </h2>
         <PaintScene />
         <div className="service-grid">
-          {services.map((s) => (
-            <article key={s[0]}>
+          {services.filter(s => s.slug !== "farbanje").map((s) => (
+            <article key={s.slug}>
               <Image
                 fill
-                src={s[4]}
+                src={s.image}
                 sizes="(max-width:720px) 90vw, 45vw"
                 alt=""
               />
               <div>
-                <h3>{s[sr ? 1 : 0]}</h3>
-                <p>{s[sr ? 3 : 2]}</p>
+                <h3><a href={`/${lang}/services/${s.slug}`}>{s[lang][0]}</a></h3>
+                <p>{s[lang][1]}</p>
               </div>
             </article>
           ))}

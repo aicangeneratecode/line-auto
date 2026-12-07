@@ -55,7 +55,7 @@ export function PaintScene() {
         <Image fill unoptimized sizes="100vw" src="/paint-scene/primer.webp" alt="" />
         <Image fill unoptimized sizes="100vw" className="coat-finish" src="/paint-scene/gloss.webp" alt="" />
         <div className="coat-content">
-          <p className="section-label">{label}</p>
+          <a className="section-label" href={`/${sr ? "sr" : "ru"}/services/farbanje`}>{label} ↗</a>
           <h3 className="display-heading">{titles[Number(finished)]} <em>{finishes[Number(finished)]}</em></h3>
           <div className="coat-switch" role="group" aria-label={label}>
             {labels.map((text, index) => <button key={text} type="button" aria-pressed={finished === Boolean(index)} onClick={() => select(index)}>{text}</button>)}

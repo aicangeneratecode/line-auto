@@ -1,5 +1,6 @@
+import { origin, pageMetadata } from '@/lib/seo';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/i18n/config';
 import { hasLocale } from 'next-intl';
@@ -10,42 +11,17 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { COMPANY } from '@/lib/config/company';
 
+export function generateStaticParams() {
+  return locales.map(locale => ({ locale }));
+}
+
 export async function generateMetadata({ params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params;
   if (!hasLocale(locales, locale)) notFound();
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
   return {
-    title: {
-      default: messages.metadata.title,
-      template: '%s | LINE AUTO',
-    },
-    description: messages.metadata.description,
-    keywords: messages.metadata.keywords,
-    metadataBase: new URL('https://lineauto.rs'),
-    alternates: {
-      canonical: `https://lineauto.rs/${locale}`,
-      languages: {
-        'x-default': 'https://lineauto.rs/ru',
-        ru: 'https://lineauto.rs/ru',
-        sr: 'https://lineauto.rs/sr',
-      },
-    },
-    openGraph: {
-      title: messages.metadata.ogTitle,
-      description: messages.metadata.ogDescription,
-      url: `https://lineauto.rs/${locale}`,
-      siteName: 'LINE AUTO',
-      locale: locale === 'ru' ? 'ru_RU' : 'sr_RS',
-      type: 'website',
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: messages.metadata.twitterTitle,
-      description: messages.metadata.twitterDescription,
-      images: ['/og-image.jpg'],
-    },
+    ...pageMetadata(locale, '', messages.metadata.title, messages.metadata.description),
     robots: {
       index: true,
       follow: true,
@@ -59,7 +35,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
 
   if (!hasLocale(locales, locale)) notFound();
 
-  const messages = await getMessages();
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale === 'sr' ? 'sr-Latn' : 'ru'}>
@@ -80,16 +57,20 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
               __html: JSON.stringify({
                 '@context': 'https://schema.org',
                 '@type': 'AutoBodyShop',
+                '@id': origin + '/#workshop',
                 name: COMPANY.name,
-                telephone: COMPANY.phone,
+                hasMap: COMPANY.googleMaps,
+                sameAs: [COMPANY.telegram],
+                areaServed: { '@type': 'City', name: 'Beograd' },
+                telephone: COMPANY.phoneLink,
                 email: COMPANY.email,
                 address: {
                   '@type': 'PostalAddress',
-                  streetAddress: COMPANY.address,
+                  streetAddress: 'Bore Stankovića 6lj',
+                  postalCode: '11030',
                   addressLocality: 'Belgrade',
                   addressCountry: 'RS',
                 },
-                openingHours: COMPANY.workingHours,
                 openingHoursSpecification: [{
                   '@type': 'OpeningHoursSpecification',
                   dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -101,10 +82,9 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                   latitude: '44.753468',
                   longitude: '20.3496413',
                 },
-                url: `https://lineauto.rs/${locale}`,
-                priceRange: '$$',
-                logo: 'https://lineauto.rs/brand/line-auto-clear.webp',
-                image: 'https://lineauto.rs/og-image.jpg',
+                url: origin + '/' + locale,
+                logo: origin + '/brand/line-auto-clear.webp',
+                image: origin + '/og-image.jpg',
               }),
             }}
           />

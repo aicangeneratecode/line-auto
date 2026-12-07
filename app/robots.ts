@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/actions/'],
     },
-    sitemap: 'https://lineauto.rs/sitemap.xml',
+    sitemap: 'https://www.lineauto.rs/sitemap.xml',
   };
 }

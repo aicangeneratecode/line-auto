@@ -1,6 +1,6 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-    siteUrl: process.env.SITE_URL || 'https://lineauto.rs',
+    siteUrl: process.env.SITE_URL || 'https://www.lineauto.rs',
     generateRobotsTxt: true, // автоматически создаёт robots.txt
     robotsTxtOptions: {
       policies: [

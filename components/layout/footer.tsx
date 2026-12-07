@@ -56,7 +56,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-gray-300">
               {navLinks.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="hover:text-primary transition block py-1">
+                  <a href={'/' + locale + item.href} className="hover:text-primary transition block py-1">
                     {item.label}
                   </a>
                 </li>
