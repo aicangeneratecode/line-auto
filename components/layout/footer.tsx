@@ -17,8 +17,8 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative z-20 bg-black text-white py-6 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="site-footer relative z-20 text-white border-t border-white/10">
+      <div className="page-width">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
             <h3 className="text-2xl font-bold text-primary">{COMPANY.name}</h3>

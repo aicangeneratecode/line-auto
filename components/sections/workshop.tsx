@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { ArrowUpRight } from "lucide-react";
+export { PaintScene } from "./paint-scene";
 
 const services = [
   [
@@ -74,43 +74,5 @@ export function Workshop() {
         </div>
       </section>
     </>
-  );
-}
-export function PaintScene() {
-  const sr = useLocale() === "sr";
-  return (
-    <section
-      className="paint-scenes"
-      aria-label={sr ? "Iz radionice" : "Из мастерской"}
-    >
-      {[
-        [
-          "/shop/prep.webp",
-          sr ? "Priprema" : "Подготовка",
-          sr ? "površine." : "поверхности.",
-        ],
-        [
-          "/shop/gloss.webp",
-          sr ? "Završni" : "Финишный",
-          sr ? "sjaj." : "блеск.",
-        ],
-      ].map(([src, title, accent]) => (
-        <figure key={src}>
-          <Image fill src={src} sizes="100vw" alt="" />
-          <figcaption className="page-width">
-            <p className="section-label">
-              {sr ? "Iz radionice Line Auto" : "Из мастерской Line Auto"}
-            </p>
-            <h2 className="display-heading">
-              {title} <em>{accent}</em>
-            </h2>
-            <a className="under-link" href="#estimate">
-              {sr ? "Zatražite procenu" : "Оценить ремонт"}{" "}
-              <ArrowUpRight size={16} />
-            </a>
-          </figcaption>
-        </figure>
-      ))}
-    </section>
   );
 }
