@@ -17,7 +17,7 @@ export function Header() {
     {lang.toUpperCase()}</a>);
   return <header className="main-header" onKeyDown={e => { if (e.key === 'Escape') {setOpen(false); document.getElementById('menu-button')?.focus();} }}>
     <div className="page-width header-row">
-      <a className="brand" href={'/' + locale} aria-label="Line Auto"><Image src="/brand/line-auto.webp" alt="" width={640} height={286} priority /></a>
+      <a className="brand" href={'/' + locale} aria-label="Line Auto"><Image src="/brand/line-auto-clear.webp" alt="" width={640} height={286} priority /></a>
       <nav className="top-nav" aria-label={t('menu')}>{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</nav>
       <div className="header-tools"><div className="language-nav">{localeLinks}</div>
         <a className="header-phone" href={'tel:' + COMPANY.phoneLink}>{COMPANY.phone}<ArrowUpRight size={14}/></a>

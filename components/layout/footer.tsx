@@ -21,7 +21,7 @@ export function Footer() {
       <div className="page-width">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <a href={'/' + locale}><Image src="/brand/line-auto.webp" width={640} height={286} alt="Line Auto" className="footer-logo" /></a>
+            <a href={'/' + locale}><Image src="/brand/line-auto-clear.webp" width={640} height={286} alt="Line Auto" className="footer-logo" /></a>
             <p className="mt-2 text-sm text-gray-300 leading-relaxed">
               {t('description')}
             </p>

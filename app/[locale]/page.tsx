@@ -12,8 +12,7 @@ export function generateStaticParams() {
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Workshop />
+      <Hero><Workshop /></Hero>
       <Gallery />
       <Contact />
       <FAQ />

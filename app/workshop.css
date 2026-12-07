@@ -620,3 +620,15 @@
   .repair-screen { height:auto; min-height:0; }
   #about { padding-top:16px; }
 }
+
+.repair-track { height:auto; background:var(--ink); }
+.repair-track::after { content:""; display:block; height:155svh; }
+.repair-pin { position:sticky; top:0; }
+.repair-screen { position:relative; }
+.repair-details { display:grid; }
+.repair-details .repair-detail { grid-area:1/1; }
+.repair-detail[aria-hidden=true] { visibility:hidden; }
+@media(prefers-reduced-motion:reduce),(max-height:480px) {
+  .repair-track::after { display:none; }
+  .repair-pin { position:relative; }
+}

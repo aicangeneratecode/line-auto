@@ -10,10 +10,11 @@ const layers = ['metal', 'primer', 'paint', 'finish'];
 type Stage = { title: string; accent: string; detail: string; label: string };
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 
-export function Hero() {
+export function Hero({ children }: { children: React.ReactNode }) {
   const t = useTranslations('restoration');
   const stages = t.raw('stages') as Stage[];
-  const track = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const pinned = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [loaded, setLoaded] = useState(0);
@@ -37,7 +38,7 @@ export function Hero() {
   };
 
   useEffect(() => {
-    const viewport = screen.current;
+    const viewport = pinned.current;
     const section = track.current;
     if (!section || !viewport) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)');
@@ -49,11 +50,28 @@ export function Hero() {
       if (distance > 0) setPosition(clamp(-section.getBoundingClientRect().top / distance));
     };
     const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
+    // In-page links into the pinned workshop should land past the scroll sequence.
+    const alignAnchor = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !viewport.contains(target) || viewport.firstElementChild?.contains(target) || reduced.matches) return;
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const release = window.scrollY + section.getBoundingClientRect().bottom - viewport.offsetHeight;
+      window.scrollTo(0, release + target.getBoundingClientRect().top - viewport.getBoundingClientRect().top - padding);
+    };
+    const followAnchor = (event: MouseEvent) => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (link && link.hash && link.origin === location.origin && link.pathname === location.pathname && !event.ctrlKey && !event.metaKey) requestAnimationFrame(alignAnchor);
+    };
+    alignAnchor();
+    window.addEventListener('hashchange', alignAnchor);
+    document.addEventListener('click', followAnchor);
     update();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     reduced.addEventListener('change', queue);
     return () => {
+      window.removeEventListener('hashchange', alignAnchor);
+      document.removeEventListener('click', followAnchor);
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', queue);
       window.removeEventListener('resize', queue);
@@ -62,17 +80,19 @@ export function Hero() {
   }, []);
 
   const select = (index: number) => {
-    if (!track.current || !screen.current) return;
+    if (!track.current || !pinned.current) return;
     setLoaded(layers.length);
     const fraction = index / layers.length;
     setPosition(fraction);
     if (window.matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)').matches) return;
     window.scrollTo({ top: window.scrollY + track.current.getBoundingClientRect().top +
-      fraction * (track.current.offsetHeight - screen.current.offsetHeight), behavior: 'instant' });
+      fraction * (track.current.offsetHeight - pinned.current.offsetHeight), behavior: 'instant' });
   };
 
   return (
-    <section className="repair-track" ref={track} id="restoration" aria-label={t('section')}>
+    <div className="repair-track" ref={track}>
+      <div className="repair-pin" ref={pinned}>
+        <section id="restoration" aria-label={t('section')}>
       <div className="repair-screen" ref={screen} data-stage={active}>
         <div className="repair-visual" aria-hidden="true">
           <Image className="repair-base" alt="" src="/restoration/impact.webp" width={1536} height={1024}
@@ -89,7 +109,9 @@ export function Hero() {
           <div className="repair-copy">
             <p className="kicker"><i />{t('location')}</p>
             <h1><span>{stages[active].title}</span><em>{stages[active].accent}</em></h1>
-            <p className="repair-detail">{stages[active].detail}</p>
+            <div className="repair-details">{stages.map((stage, i) => (
+              <p key={stage.label} className="repair-detail" aria-hidden={i !== active}>{stage.detail}</p>
+            ))}</div>
             <div className="repair-actions">
               <a className="btn-primary" href="#estimate">{t('estimate')} <ArrowUpRight size={17} /></a>
               <a className="btn-call" href={'tel:' + COMPANY.phoneLink}><Phone size={16} />{t('call')}</a>
@@ -106,6 +128,9 @@ export function Hero() {
         </div>
         <div className="scroll-progress" aria-hidden="true" />
       </div>
-    </section>
+        </section>
+        {children}
+      </div>
+    </div>
   );
 }
