@@ -11,6 +11,7 @@ export function PaintScene() {
   const sr = useLocale() === 'sr';
   const section = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
+  const manualChoice = useRef(false);
   const [finished, setFinished] = useState(false);
 
   const render = (value: number) => {
@@ -23,10 +24,9 @@ export function PaintScene() {
     let pending = 0;
     const update = () => {
       pending = 0;
-      if (preference.matches || !section.current || !frame.current) return;
+      if (manualChoice.current || preference.matches || !section.current || !frame.current) return;
       const bounds = section.current.getBoundingClientRect();
-      const length = bounds.height - frame.current.offsetHeight;
-      if (length > 0) render(clamp(-bounds.top / length));
+      render(clamp((innerHeight * 0.75 - bounds.top) / Math.max(1, bounds.height * 0.75)));
     };
     const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };
     schedule();
@@ -42,11 +42,8 @@ export function PaintScene() {
   }, []);
 
   const select = (value: number) => {
+    manualChoice.current = true;
     render(value);
-    if (!matchMedia(manual).matches && section.current && frame.current) {
-      const top = scrollY + section.current.getBoundingClientRect().top;
-      scrollTo({ top: top + value * (section.current.offsetHeight - frame.current.offsetHeight), behavior: 'instant' });
-    }
   };
   const titles = sr ? ['Sivi', 'Ljubičasti'] : ['Серый', 'Фиолетовый'];
   const finishes = sr ? ['prajmer.', 'metalik.'] : ['грунт.', 'металлик.'];
@@ -57,9 +54,9 @@ export function PaintScene() {
       <div className="coat-frame" ref={frame}>
         <Image fill unoptimized sizes="100vw" src="/paint-scene/primer.webp" alt="" />
         <Image fill unoptimized sizes="100vw" className="coat-finish" src="/paint-scene/gloss.webp" alt="" />
-        <div className="coat-content page-width">
+        <div className="coat-content">
           <p className="section-label">{label}</p>
-          <h2 className="display-heading">{titles[Number(finished)]} <em>{finishes[Number(finished)]}</em></h2>
+          <h3 className="display-heading">{titles[Number(finished)]} <em>{finishes[Number(finished)]}</em></h3>
           <div className="coat-switch" role="group" aria-label={label}>
             {labels.map((text, index) => <button key={text} type="button" aria-pressed={finished === Boolean(index)} onClick={() => select(index)}>{text}</button>)}
           </div>

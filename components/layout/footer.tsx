@@ -9,7 +9,6 @@ export function Footer() {
 
   // Используем t('nav.process') и т.д. – теперь ключи есть в JSON
   const navLinks = [
-    { label: t('nav.process'), href: '#steps' },
     { label: t('nav.gallery'), href: '#gallery' },
     { label: t('nav.about'), href: '#about' },
     { label: t('nav.faq'), href: '#faq' },

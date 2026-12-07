@@ -20,7 +20,7 @@ export function Hero() {
   const [ready, setReady] = useState<boolean[]>([]);
   const [baseReady, setBaseReady] = useState(false);
 
-  // Start with the server-rendered photograph. Each subsequent request is just the repaired panel.
+  // Start with the server-rendered photograph. Load each full-frame restoration stage in sequence.
   useEffect(() => {
     if (!baseReady || loaded >= layers.length || (loaded > 0 && !ready[loaded - 1])) return;
     const timer = window.setTimeout(() => setLoaded(loaded + 1), 130);
@@ -79,7 +79,7 @@ export function Hero() {
             unoptimized preload onLoad={() => setBaseReady(true)} />
           {layers.slice(0, loaded).map((layer, i) => (
             <Image key={layer} className="repair-panel" alt="" src={'/restoration/' + layer + '.webp'}
-              unoptimized loading="eager" width={704} height={448}
+              unoptimized loading="eager" width={1536} height={1024}
               style={{ opacity: ready[i] ? 'var(--layer-' + i + ', 0)' : 0 }}
               onLoad={() => setReady(prev => { const next = [...prev]; next[i] = true; return next; })} />
           ))}

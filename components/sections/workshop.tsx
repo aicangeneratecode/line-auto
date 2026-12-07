@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useLocale } from "next-intl";
-export { PaintScene } from "./paint-scene";
+import { PaintScene } from "./paint-scene";
 
 const services = [
   [
@@ -9,13 +9,6 @@ const services = [
     "Восстанавливаем форму деталей и геометрию кузова.",
     "Ispravljamo oštećene delove i vraćamo geometriju karoserije.",
     "/shop/body.webp",
-  ],
-  [
-    "Покраска",
-    "Farbanje",
-    "Локальная или полная окраска в камере.",
-    "Farbanje pojedinačnih delova ili celog vozila u komori.",
-    "/shop/paint.webp",
   ],
   [
     "Подбор цвета",
@@ -43,11 +36,6 @@ export function Workshop() {
   const sr = useLocale() === "sr";
   return (
     <>
-      <div className="service-strip">
-        {services.map((s) => (
-          <span key={s[0]}>{s[sr ? 1 : 0]}</span>
-        ))}
-      </div>
       <section className="page-width section-pad" id="about">
         <p className="section-label">
           {sr ? "Usluge radionice" : "Услуги мастерской"}
@@ -56,6 +44,7 @@ export function Workshop() {
           {sr ? "Od lima" : "От металла"}{" "}
           <em>{sr ? "do završnog sjaja." : "до блеска."}</em>
         </h2>
+        <PaintScene />
         <div className="service-grid">
           {services.map((s) => (
             <article key={s[0]}>

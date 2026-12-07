@@ -573,3 +573,13 @@
     mask-image:linear-gradient(105deg,black calc(var(--coat) * 120% - 20%),transparent calc(var(--coat) * 120%));
   }
 }
+
+#about .coat-track { margin-top:clamp(24px,3vw,44px); height:auto; border-radius:7px; overflow:hidden; }
+#about .coat-frame { position:relative; height:clamp(340px,51vw,630px); min-height:0; }
+#about .coat-content { padding:clamp(20px,4vw,64px); }
+#about .service-grid { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:auto; margin-top:12px; }
+#about .service-grid article { grid-row:auto; grid-column:auto; min-height:clamp(170px,17vw,280px); }
+#about .service-grid article h3 { font-size:clamp(17px,1.6vw,27px); }
+@media(max-width:900px) {
+  #about .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
