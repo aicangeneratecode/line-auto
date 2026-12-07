@@ -13,6 +13,18 @@ export function Contact() {
     [busy, setBusy] = useState(false),
     [status, setStatus] = useState(""),
     [photoError, setPhotoError] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [loadMap, setLoadMap] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !("IntersectionObserver" in window)) { setLoadMap(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setLoadMap(true); observer.disconnect(); }
+    }, { rootMargin: "1800px 0px" });
+    observer.observe(map);
+    return () => observer.disconnect();
+  }, []);
   const formRef = useRef<HTMLFormElement>(null);
   const attachments = useRef<Attachment[]>([]),
     lock = useRef(false),
@@ -217,14 +229,14 @@ export function Contact() {
               <button className="btn-primary" type="submit">
                 {busy
                   ? l("Обработка…", "Obrada…")
-                  : l("Отправить на почту", "Pošaljite e-poštom")}
+                  : l("На почту", "E-poštom")}
                 <ArrowUpRight size={17} />
               </button>
               <a className="btn-call" href="https://t.me/odin_srb" target="_blank" rel="noopener noreferrer"
                 onClick={e => {
                   if (busy || !formRef.current?.reportValidity()) { e.preventDefault(); return; }
                   e.currentTarget.href = "https://t.me/odin_srb?text=" + encodeURIComponent(draft());
-                }}>{l("Отправить в Telegram", "Pošaljite u Telegram")} <ArrowUpRight size={16} /></a>
+                }}>{l("В Telegram", "U Telegram")} <ArrowUpRight size={16} /></a>
               </div>
               {photos.length > 0 && <small>{l("Для отправки через Telegram прикрепите фото в чате.", "Za slanje preko Telegrama dodajte fotografije u četu.")}</small>}
             </fieldset>
@@ -273,16 +285,23 @@ export function Contact() {
             <a href={"mailto:" + COMPANY.email}>{COMPANY.email}</a>
           </address>
         </div>
-        <iframe
-          loading="lazy"
+        <div className="workshop-map" ref={mapRef}>
+          {!mapReady && <a href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
+            <Image src="/maps/workshop-satellite.webp" alt={l("Открыть спутниковую карту мастерской", "Otvorite satelitsku mapu radionice")} width={858} height={577} unoptimized />
+          </a>}
+          {loadMap && <iframe
+          className={mapReady ? "ready" : undefined}
+          tabIndex={mapReady ? 0 : -1}
+          onLoad={() => setMapReady(true)}
           title={l("Мастерская на карте", "Lokacija radionice")}
           src={
-            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2400!2d20.3496413!3d44.753468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a6fd7a0434b35%3A0x5213f88bbd74fbbe!2sLINE-AUTO!5e0!3m2!1s" +
+            "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2400!2d20.3496413!3d44.753468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a6fd7a0434b35%3A0x5213f88bbd74fbbe!2sLINE-AUTO!5e1!3m2!1s" +
             (sr ? "sr" : "ru") +
             "!2srs"
           }
           allowFullScreen
-        />
+        />}
+        </div>
       </section>
     </>
   );
