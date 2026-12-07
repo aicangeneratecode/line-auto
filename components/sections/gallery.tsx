@@ -133,14 +133,13 @@ export function Gallery() {
       <div className="work-grid" ref={section}>
         {portfolio.map((item) => {
           const cover = item.photos.find((p) => p.id === item.cover)!;
-          const externalOnly = item.photos.length === 1 && cover.video && !cover.playback;
-          const MediaButton = externalOnly ? "a" : "button";
           return (
             <article className={cover.video ? "work-card work-card-video" : "work-card"} key={item.id}>
-              <MediaButton
+              <button
                 className="work-open"
-                {...(externalOnly ? { href: item.href, target: "_blank", rel: "noreferrer" } : { type: "button" as const, onClick: () => setOpen({ work: item.id, photo: 0 }) })}
-                aria-label={(externalOnly ? t("original") : t("viewWork")) + " · " + item.title[locale]}
+                type="button"
+                onClick={() => setOpen({ work: item.id, photo: 0 })}
+                aria-label={t("viewWork") + " · " + item.title[locale]}
               >
                 {cover.src ? <Image
                   unoptimized={item.live}
@@ -151,14 +150,14 @@ export function Gallery() {
                   sizes="(max-width:720px) 82vw, 32vw"
                 /> : <span>{item.title[locale]}</span>}
                 <span className="work-count">
-                  {externalOnly ? (locale === "ru" ? "Смотреть в Telegram ↗" : "Pogledaj u Telegramu ↗") : item.photos.some(p => p.video) ? (locale === "ru" ? "Видео" : "Video") : item.photos.length + " " + t("photos")}
+                  {item.photos.some(p => p.video) ? (locale === "ru" ? "Видео" : "Video") : item.photos.length + " " + t("photos")}
                 </span>
                 <span className="expand">
                   <Expand size={17} />
                 </span>
-              </MediaButton>
+              </button>
               <h3>
-                {externalOnly ? <a href={item.href} target="_blank" rel="noreferrer">{item.title[locale]}</a> : item.live ? <button type="button" onClick={() => setOpen({ work: item.id, photo: 0 })}>{item.title[locale]}</button> : <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>}
+                {item.live ? <button type="button" onClick={() => setOpen({ work: item.id, photo: 0 })}>{item.title[locale]}</button> : <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>}
               </h3>
               <p>{item.description[locale]}</p>
               <a

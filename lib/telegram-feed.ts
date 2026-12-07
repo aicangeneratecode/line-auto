@@ -28,8 +28,10 @@ export function parseFeed(html: string) {
       const thumb = video ? DomUtils.findOne(e => hasClass(e.attribs.class, "tgme_widget_message_video_thumb"), item.children) : item;
       const src = mediaUrl(thumb?.attribs.style?.match(/background-image:\s*url\(['"]?([^'")]+)/i)?.[1]);
       const player = video && DomUtils.findOne(e => e.name === "video" && !!e.attribs.src, item.children);
+      const playback = player ? mediaUrl(player.attribs.src) : "";
+      if (video ? !playback : !src) return [];
       const id = Number(item.attribs.href?.match(/\/(\d+)\?single/)?.[1] ?? post + index);
-      return [{id, src, width: 900, height: 900, stage: null, caption: "", video, playback: player ? mediaUrl(player.attribs.src) : ""}];
+      return [{id, src, width: 900, height: 900, stage: null, caption: "", video, playback}];
     });
     if (!photos.length) return [];
     const title = caption.split("\n")[0].slice(0, 100);
