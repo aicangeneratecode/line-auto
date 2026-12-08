@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
 
-const manual = '(prefers-reduced-motion: reduce), (max-height: 480px)';
+const manual = '(prefers-reduced-motion: reduce)';
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export function PaintScene() {
   const sr = useLocale() === 'sr';
   const section = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const manualChoice = useRef(false);
+  const selectedAt = useRef<number | null>(null);
   const [finished, setFinished] = useState(false);
 
   const render = (value: number) => {
@@ -24,9 +24,13 @@ export function PaintScene() {
     let pending = 0;
     const update = () => {
       pending = 0;
-      if (manualChoice.current || preference.matches || !section.current || !frame.current) return;
+      if (preference.matches || !section.current || !frame.current) return;
+      if (selectedAt.current !== null && Math.abs(window.scrollY - selectedAt.current) < 2) return;
+      selectedAt.current = null;
       const bounds = section.current.getBoundingClientRect();
-      render(clamp((innerHeight * 0.75 - bounds.top) / Math.max(1, bounds.height * 0.75)));
+      const pinTop = parseFloat(getComputedStyle(frame.current).top) || 0;
+      const travel = bounds.height - frame.current.offsetHeight;
+      render(clamp((pinTop - bounds.top) / Math.max(1, travel)));
     };
     const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };
     schedule();
@@ -42,7 +46,7 @@ export function PaintScene() {
   }, []);
 
   const select = (value: number) => {
-    manualChoice.current = true;
+    selectedAt.current = window.scrollY;
     render(value);
   };
   const titles = sr ? ['Sivi', 'Ljubičasti'] : ['Серый', 'Фиолетовый'];

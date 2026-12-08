@@ -10,7 +10,7 @@ export const services = [
     sr: ["Mešanje boje", "U našoj laboratoriji mešamo nijansu prema boji vozila.", "Ako je neki deo već farban, napomenite to kada nam pišete. Fotografija na dnevnom svetlu pokazuje koje panele treba uporediti. Pošaljite i šifru boje ako je imate.", "Završnu nijansu biramo u radionici uz vozilo. Kod metalik boja susedne panele posmatramo iz više uglova jer se odsjaj menja sa svetlom."],
   },
   {
-    slug: "popravka-branika", image: "/images/after-bumper.webp",
+    slug: "popravka-branika", image: "/images/step-6.webp",
     ru: ["Ремонт бамперов", "Ремонтируем и окрашиваем повреждённый пластик.", "Для оценки пришлите общий вид бампера, крупный план трещины или царапины и фото стыка с крылом. Если угол отошёл от кузова, важно увидеть, как он прилегает к соседней детали.", "При осмотре проверяем состояние пластика и креплений. Потёртость покрытия и трещина требуют разной подготовки, поэтому объём ремонта и окраски согласуем после осмотра."],
     sr: ["Popravka branika", "Popravljamo i farbamo oštećene plastične delove.", "Za procenu pošaljite fotografiju celog branika, oštećenja izbliza i spoja sa blatobranom. Ako se ugao branika odvojio od karoserije, slikajte i njegov položaj u odnosu na susedni deo.", "Pregledamo plastiku i nosače. Ogrebotina u boji i pukotina u plastici zahtevaju različitu pripremu, pa obim popravke i farbanja dogovaramo posle pregleda."],
   },

@@ -17,20 +17,17 @@ export function Workshop() {
           <em>{sr ? "do završnog sjaja." : "до блеска."}</em>
         </h2>
         <PaintScene />
-        <div className="service-grid">
+        <div className="workshop-services">
           {services.filter(s => s.slug !== "farbanje").map((s) => (
-            <article key={s.slug}>
-              <Image
-                fill
-                src={s.image}
-                sizes="(max-width:720px) 90vw, 45vw"
-                alt=""
-              />
-              <div>
-                <h3><a href={`/${lang}/services/${s.slug}`}>{s[lang][0]}</a></h3>
+            <a className="workshop-service" key={s.slug} href={`/${lang}/services/${s.slug}`}>
+              <div className="service-photo">
+                <Image fill src={s.image} sizes="(max-width:540px) 34vw, (max-width:900px) 45vw, 24vw" alt="" />
+              </div>
+              <div className="service-summary">
+                <h3>{s[lang][0]}</h3>
                 <p>{s[lang][1]}</p>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

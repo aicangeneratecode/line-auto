@@ -574,14 +574,41 @@
   }
 }
 
-#about .coat-track { margin-top:clamp(24px,3vw,44px); height:auto; border-radius:7px; overflow:hidden; }
-#about .coat-frame { position:relative; height:clamp(340px,51vw,630px); min-height:0; }
-#about .coat-content { padding:clamp(20px,4vw,64px); }
-#about .service-grid { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:auto; margin-top:12px; }
-#about .service-grid article { grid-row:auto; grid-column:auto; min-height:clamp(170px,17vw,280px); }
-#about .service-grid article h3 { font-size:clamp(17px,1.6vw,27px); }
+#about .coat-track {
+  --scene-height: clamp(270px, 55svh, 600px);
+  height: calc(var(--scene-height) + 42svh);
+  margin-top: clamp(24px, 3vw, 44px);
+  background: transparent;
+}
+#about .coat-frame {
+  position: sticky;
+  top: calc(var(--head-h) + 10px);
+  height: var(--scene-height);
+  min-height: 0;
+  border-radius: 8px;
+}
+#about .coat-content { padding:clamp(18px,4vw,64px); }
+@media (prefers-reduced-motion: reduce) {
+  #about .coat-track { height: auto; }
+  #about .coat-frame { position: relative; top: 0; }
+}
+.workshop-services { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,2vw,30px); margin-top:24px; }
+.workshop-service { display:block; color:inherit; text-decoration:none; }
+.service-photo { position:relative; aspect-ratio: 3/2; overflow:hidden; border-radius:7px; }
+.service-photo img { object-fit:cover; }
+.service-summary { padding:14px 0 0; }
+.service-summary h3 { margin:0; font-size:clamp(18px,1.6vw,26px); line-height:1.18; letter-spacing:-.025em; }
+.service-summary p { margin:7px 0 0; font-size:14px; line-height:1.45; color:#c8bfc9; }
+.workshop-service:hover h3,.workshop-service:focus-visible h3 { text-decoration:underline; text-underline-offset:.18em; }
 @media(max-width:900px) {
-  #about .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .workshop-services { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:540px) {
+  .workshop-services { grid-template-columns:1fr; gap:0; margin-top:16px; }
+  .workshop-service { display:grid; grid-template-columns:34% 1fr; align-items:center; gap:16px; padding:14px 0; border-bottom:1px solid #423946; }
+  .service-photo { aspect-ratio:5/4; }
+  .service-summary { padding:0; }
+  .service-summary p { margin-top:5px; }
 }
 
 @media (max-width:720px) {
