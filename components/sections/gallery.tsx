@@ -14,6 +14,8 @@ type Photo = {
   src: string;
   width: number;
   height: number;
+  video?: boolean;
+  playback?: string;
   stage: string | null;
   caption: string;
 };
@@ -23,20 +25,98 @@ type Work = {
   href: string;
   title: Text;
   description: Text;
+  live?: boolean;
   cover: number;
   photos: Photo[];
 };
-const portfolio: Work[] = works;
+type Feed = { entries: Work[]; before: number | null };
+const archived = new Set(works.flatMap(work => [work.post, ...work.photos.map(photo => photo.id)]));
+async function loadFeed(before?: number, signal?: AbortSignal): Promise<Feed> {
+  const response = await fetch("/api/gallery" + (before ? "?before=" + before : ""), {signal});
+  if (!response.ok) throw new Error("Feed unavailable");
+  return response.json();
+}
+function GalleryVideo({ photo, work, locale }: { photo: Photo; work: Work; locale: Language }) {
+  const [src, setSrc] = useState(photo.playback);
+  const [unavailable, setUnavailable] = useState(!photo.playback);
+  const [attempt, setAttempt] = useState(0);
+  const tried = useRef(false);
+  async function renew() {
+    if (tried.current) { setUnavailable(true); return; }
+    tried.current = true;
+    try {
+      const response = await fetch(`/api/gallery/video?post=${work.post}&media=${photo.id}`, { cache: "no-store" });
+      if (!response.ok) throw new Error();
+      setSrc((await response.json()).src);
+      setAttempt(1);
+    } catch { setUnavailable(true); }
+  }
+  if (!unavailable) return <video key={attempt} controls playsInline preload="metadata" poster={photo.src || undefined} src={src} onError={renew} />;
+  return <a className="video-original" href={work.href.replace(/\/\d+$/, "/" + photo.id) + "?single"} target="_blank" rel="noreferrer">
+    {photo.src && <Image unoptimized src={photo.src} alt="" width={450} height={800} />}
+    <span>{locale === "ru" ? "Смотреть в Telegram" : "Pogledaj u Telegramu"} ↗</span>
+  </a>;
+}
+
 export function Gallery() {
   const t = useTranslations("workshop");
   const locale = useLocale() as Language;
-  const [open, setOpen] = useState<{ work: number; photo: number } | null>(
+  const [feed, setFeed] = useState<Feed>({entries: [], before: null});
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const portfolio: Work[] = [...feed.entries.filter(w => !archived.has(w.post)), ...works].sort((a,b) => b.post - a.post);
+  useEffect(() => {
+    const controller = new AbortController();
+    loadFeed(undefined, controller.signal).then(setFeed).catch(() => {});
+    return () => controller.abort();
+  }, []);
+  async function loadOlder() {
+    if (!feed.before || loading) return;
+    setLoading(true);
+    setFailed(false);
+    try {
+      const page = await loadFeed(feed.before);
+      setFeed(previous => ({
+        entries: [...new Map([...previous.entries, ...page.entries].map(item => [item.id, item])).values()],
+        before: page.before && page.before < (previous.before ?? Infinity) ? page.before : null
+      }));
+    } catch { setFailed(true); } finally { setLoading(false); }
+  }
+  const [open, setOpen] = useState<{ work: string; photo: number } | null>(
     null,
   );
   const dialog = useRef<HTMLDialogElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const section = useRef<HTMLDivElement>(null);
-  const work = open && portfolio[open.work];
+  const [edges, setEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const grid = section.current;
+    if (!grid) return;
+    const sync = () => {
+      const start = grid.scrollLeft <= 1;
+      const end = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+      setEdges(prev => prev.start === start && prev.end === end ? prev : { start, end });
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(grid);
+    for (const card of grid.children) observer.observe(card);
+    grid.addEventListener("scroll", sync, { passive: true });
+    return () => { observer.disconnect(); grid.removeEventListener("scroll", sync); };
+  }, [feed]);
+  function stepCard(direction: number) {
+    const grid = section.current;
+    if (!grid) return;
+    const left = grid.getBoundingClientRect().left;
+    const max = grid.scrollWidth - grid.clientWidth;
+    const stops = Array.from(grid.children, card =>
+      Math.min(max, card.getBoundingClientRect().left - left + grid.scrollLeft)
+    );
+    const ordered = direction > 0 ? stops : stops.reverse();
+    const target = ordered.find(stop => (stop - grid.scrollLeft) * direction > 1);
+    if (target !== undefined) grid.scrollTo({ left: target });
+  }
+  const work = open && portfolio.find(w => w.id === open.work);
   const photo = open && work?.photos[open.photo];
   const isOpen = open !== null;
   useEffect(() => {
@@ -56,8 +136,8 @@ export function Gallery() {
         prev && {
           ...prev,
           photo:
-            (prev.photo + by + portfolio[prev.work].photos.length) %
-            portfolio[prev.work].photos.length,
+            (prev.photo + by + work!.photos.length) %
+            work!.photos.length,
         },
     );
   return (
@@ -79,32 +159,33 @@ export function Gallery() {
         </a>
       </div>
       <div className="work-grid" ref={section}>
-        {portfolio.map((item, i) => {
+        {portfolio.map((item) => {
           const cover = item.photos.find((p) => p.id === item.cover)!;
           return (
-            <article className="work-card" key={item.id}>
+            <article className={cover.video ? "work-card work-card-video" : "work-card"} key={item.id}>
               <button
                 className="work-open"
                 type="button"
-                onClick={() => setOpen({ work: i, photo: 0 })}
+                onClick={() => setOpen({ work: item.id, photo: 0 })}
                 aria-label={t("viewWork") + " · " + item.title[locale]}
               >
-                <Image
+                {cover.src ? <Image
+                  unoptimized={item.live}
                   src={cover.src}
                   alt={item.title[locale]}
                   width={cover.width}
                   height={cover.height}
                   sizes="(max-width:720px) 82vw, 32vw"
-                />
+                /> : <span>{item.title[locale]}</span>}
                 <span className="work-count">
-                  {item.photos.length} {t("photos")}
+                  {item.photos.some(p => p.video) ? (locale === "ru" ? "Видео" : "Video") : item.photos.length + " " + t("photos")}
                 </span>
                 <span className="expand">
                   <Expand size={17} />
                 </span>
               </button>
               <h3>
-                <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>
+                {item.live ? <button type="button" onClick={() => setOpen({ work: item.id, photo: 0 })}>{item.title[locale]}</button> : <a href={`/${locale}/works/${item.post}`}>{item.title[locale]}</a>}
               </h3>
               <p>{item.description[locale]}</p>
               <a
@@ -119,28 +200,23 @@ export function Gallery() {
           );
         })}
       </div>
+      {feed.before && <button className="under-link" type="button" disabled={loading} onClick={loadOlder}>
+        {failed ? (locale === "ru" ? "Повторить загрузку" : "Pokušaj ponovo") : (locale === "ru" ? "Показать ещё" : "Prikaži još")}
+      </button>}
       <div className="swipe-nav">
         <button
           type="button"
           aria-label={t("previous")}
-          onClick={() =>
-            section.current?.scrollBy({
-              left:
-                -(section.current.firstElementChild?.clientWidth ?? 250) - 14,
-            })
-          }
+          disabled={edges.start}
+          onClick={() => stepCard(-1)}
         >
           <ArrowLeft size={17} />
         </button>
         <button
           type="button"
           aria-label={t("next")}
-          onClick={() =>
-            section.current?.scrollBy({
-              left:
-                (section.current.firstElementChild?.clientWidth ?? 250) + 14,
-            })
-          }
+          disabled={edges.end}
+          onClick={() => stepCard(1)}
         >
           <ArrowRight size={17} />
         </button>
@@ -155,7 +231,7 @@ export function Gallery() {
             if (e.target === e.currentTarget) setOpen(null);
           }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            if (work.photos.length > 1 && e.target instanceof HTMLElement && e.target.tagName !== "VIDEO" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
               e.preventDefault();
               move(e.key === "ArrowRight" ? 1 : -1);
             }
@@ -195,23 +271,25 @@ export function Gallery() {
               swipe.current = null;
             }}
           >
-            <Image
+            {photo.video ? <GalleryVideo key={photo.id} photo={photo} work={work} locale={locale} />
+            : !photo.src ? <a href={work.href} target="_blank" rel="noreferrer">{locale === "ru" ? "Открыть в Telegram" : "Otvori u Telegramu"}</a>
+            : <Image
               unoptimized
               key={photo.src}
               src={photo.src}
               alt={work.title[locale] + " · " + (open.photo + 1)}
               width={photo.width}
               height={photo.height}
-            />
+            />}
           </div>
           <div className="light-bottom">
-            <button
+            {work.photos.length > 1 && <button
               type="button"
               aria-label={t("previous")}
               onClick={() => move(-1)}
             >
               <ArrowLeft />
-            </button>
+            </button>}
             <a
               href={
                 work.href.split("/").slice(0, -1).join("/") +
@@ -224,13 +302,13 @@ export function Gallery() {
             >
               {t("original")} <ArrowUpRight size={15} />
             </a>
-            <button
+            {work.photos.length > 1 && <button
               type="button"
               aria-label={t("next")}
               onClick={() => move(1)}
             >
               <ArrowRight />
-            </button>
+            </button>}
           </div>
         </dialog>
       )}
