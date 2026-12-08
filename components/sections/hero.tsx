@@ -103,6 +103,8 @@ export function Hero({ children }: { children: React.ReactNode }) {
               style={{ opacity: ready[i] ? 'var(--layer-' + i + ', 0)' : 0 }}
               onLoad={() => setReady(prev => { const next = [...prev]; next[i] = true; return next; })} />
           ))}
+          <Image className="repair-panel" src="/restoration/line-auto-plate.webp" alt=""
+            width={1536} height={1024} unoptimized loading="eager" />
         </div>
         <div className="repair-shade" />
         <div className="repair-inner page-width">
