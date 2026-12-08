@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { ArrowUpRight, X, Plus } from "lucide-react";
+import { ArrowUpRight, Clock3, MapPin, X, Plus } from "lucide-react";
 import { COMPANY } from "@/lib/config/company";
 import { preparePhoto } from "@/lib/estimate-photo";
 type Attachment = { file: File; url: string };
@@ -272,20 +272,30 @@ export function Contact() {
           </form>
         </div>
       </section>
-      <section id="contact" className="contact-layout page-width section-pad">
-        <div>
-          <p className="section-label">Line Auto · {l("Белград", "Beograd")}</p>
-          <h2 className="display-heading">{l("Контакты", "Kontakt")}</h2>
+      <section id="contact" aria-labelledby="contact-title" className="contact-layout page-width section-pad">
+        <div className="contact-info">
+          <p className="section-label">{l("Контакты", "Kontakt")}</p>
+          <h2 id="contact-title" className="display-heading">
+            {l("Как нас", "Kako do")} <em>{l("найти.", "nas.")}</em>
+          </h2>
           <address>
-            <a href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
-              Bore Stankovića 6lj, 11030 Beograd ↗
-            </a>
-            <span>{l("Пн–Сб", "Pon–sub")} · 09:00–18:00</span>
-            <a href={"tel:" + COMPANY.phoneLink}>{COMPANY.phone}</a>
-            <a href={"mailto:" + COMPANY.email}>{COMPANY.email}</a>
+            <div className="contact-location">
+              <MapPin size={19} aria-hidden="true" />
+              <a href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
+                Bore Stankovića 6lj
+                <small>11030 Beograd</small>
+              </a>
+              <Clock3 size={18} aria-hidden="true" />
+              <span>{l("Пн–Сб", "Pon–sub")} · 09:00–18:00</span>
+            </div>
+            <div className="contact-direct">
+              <a className="contact-phone" href={"tel:" + COMPANY.phoneLink}>{COMPANY.phone}</a>
+              <a className="contact-email" href={"mailto:" + COMPANY.email}>{COMPANY.email}</a>
+            </div>
           </address>
         </div>
-        <div className="workshop-map" ref={mapRef}>
+        <div className="contact-map-panel">
+          <div className="workshop-map" ref={mapRef}>
           {!mapReady && <a href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
             <Image src="/maps/workshop-satellite.webp" alt={l("Открыть спутниковую карту мастерской", "Otvorite satelitsku mapu radionice")} width={858} height={577} unoptimized />
           </a>}
@@ -301,6 +311,11 @@ export function Contact() {
           }
           allowFullScreen
         />}
+          </div>
+          <a className="contact-directions" href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
+            {l("Открыть в Google Картах", "Otvori u Google mapama")}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </>
