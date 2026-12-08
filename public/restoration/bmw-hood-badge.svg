@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="rim" x2=".35" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#bfc3c9"/><stop offset="1" stop-color="#595360"/>
+    </linearGradient>
+    <path id="lettering" d="M -8,1 A 8,8 0 0,1 8,1"/>
+  </defs>
+  <g transform="matrix(1.12 -.19 -.37 .61 244 461)">
+    <circle cy="1.1" r="12.4" fill="#160f20"/>
+    <circle r="12" fill="url(#rim)"/>
+    <circle r="10.9" fill="#181923"/>
+    <circle r="7.1" fill="#e8e8ed" stroke="#a8adb9" stroke-width=".5"/>
+    <path d="M0 0H-7A7 7 0 0 1 0 -7ZM0 0H7A7 7 0 0 1 0 7Z" fill="#4096d0"/>
+    <text fill="#f6f6fc" font-family="Arial,sans-serif" font-weight="bold" font-size="4" letter-spacing="1.1"><textPath href="#lettering" startOffset="50%" text-anchor="middle">BMW</textPath></text>
+  </g>
+</svg>
