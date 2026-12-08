@@ -88,6 +88,34 @@ export function Gallery() {
   const dialog = useRef<HTMLDialogElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const section = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  useEffect(() => {
+    const grid = section.current;
+    if (!grid) return;
+    const sync = () => {
+      const start = grid.scrollLeft <= 1;
+      const end = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+      setEdges(prev => prev.start === start && prev.end === end ? prev : { start, end });
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(grid);
+    for (const card of grid.children) observer.observe(card);
+    grid.addEventListener("scroll", sync, { passive: true });
+    return () => { observer.disconnect(); grid.removeEventListener("scroll", sync); };
+  }, [feed]);
+  function stepCard(direction: number) {
+    const grid = section.current;
+    if (!grid) return;
+    const left = grid.getBoundingClientRect().left;
+    const max = grid.scrollWidth - grid.clientWidth;
+    const stops = Array.from(grid.children, card =>
+      Math.min(max, card.getBoundingClientRect().left - left + grid.scrollLeft)
+    );
+    const ordered = direction > 0 ? stops : stops.reverse();
+    const target = ordered.find(stop => (stop - grid.scrollLeft) * direction > 1);
+    if (target !== undefined) grid.scrollTo({ left: target });
+  }
   const work = open && portfolio.find(w => w.id === open.work);
   const photo = open && work?.photos[open.photo];
   const isOpen = open !== null;
@@ -179,24 +207,16 @@ export function Gallery() {
         <button
           type="button"
           aria-label={t("previous")}
-          onClick={() =>
-            section.current?.scrollBy({
-              left:
-                -(section.current.firstElementChild?.clientWidth ?? 250) - 14,
-            })
-          }
+          disabled={edges.start}
+          onClick={() => stepCard(-1)}
         >
           <ArrowLeft size={17} />
         </button>
         <button
           type="button"
           aria-label={t("next")}
-          onClick={() =>
-            section.current?.scrollBy({
-              left:
-                (section.current.firstElementChild?.clientWidth ?? 250) + 14,
-            })
-          }
+          disabled={edges.end}
+          onClick={() => stepCard(1)}
         >
           <ArrowRight size={17} />
         </button>
@@ -211,7 +231,7 @@ export function Gallery() {
             if (e.target === e.currentTarget) setOpen(null);
           }}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            if (work.photos.length > 1 && e.target instanceof HTMLElement && e.target.tagName !== "VIDEO" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
               e.preventDefault();
               move(e.key === "ArrowRight" ? 1 : -1);
             }
@@ -263,13 +283,13 @@ export function Gallery() {
             />}
           </div>
           <div className="light-bottom">
-            <button
+            {work.photos.length > 1 && <button
               type="button"
               aria-label={t("previous")}
               onClick={() => move(-1)}
             >
               <ArrowLeft />
-            </button>
+            </button>}
             <a
               href={
                 work.href.split("/").slice(0, -1).join("/") +
@@ -282,13 +302,13 @@ export function Gallery() {
             >
               {t("original")} <ArrowUpRight size={15} />
             </a>
-            <button
+            {work.photos.length > 1 && <button
               type="button"
               aria-label={t("next")}
               onClick={() => move(1)}
             >
               <ArrowRight />
-            </button>
+            </button>}
           </div>
         </dialog>
       )}

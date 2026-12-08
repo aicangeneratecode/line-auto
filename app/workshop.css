@@ -662,3 +662,5 @@
 .video-original { position: relative; display: grid; place-items: center; height: 100%; max-width: 100%; aspect-ratio: 9/16; overflow: hidden; }
 .video-original img { position: absolute; inset: 0; object-fit: contain; }
 .video-original span { position: relative; padding: .65em 1em; background: #17121de8; border-radius: 2em; }
+.swipe-nav button:disabled { opacity: .35; cursor: default; }
+.light-bottom > a:only-child { margin-inline: auto; }
