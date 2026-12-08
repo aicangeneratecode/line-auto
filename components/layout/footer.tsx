@@ -19,7 +19,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <a href={`/${locale}`}>
-              <Image src="/brand/line-auto-clear.webp" width={640} height={286} alt="Line Auto" className="footer-logo" />
+              <Image src="/brand/line-auto-logo.webp" width={800} height={400} alt="Line Auto" className="footer-logo" />
             </a>
             <p>{t('description')}</p>
           </div>

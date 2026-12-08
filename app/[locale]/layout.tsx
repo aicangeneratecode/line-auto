@@ -41,6 +41,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
   return (
     <html lang={locale === 'sr' ? 'sr-Latn' : 'ru'}>
       <head>
+        <link rel="icon" type="image/png" sizes="96x96" href="/icons/icon-96.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#160122" />
       </head>
@@ -83,7 +85,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                   longitude: '20.3496413',
                 },
                 url: origin + '/' + locale,
-                logo: origin + '/brand/line-auto-clear.webp',
+                logo: origin + '/brand/line-auto-logo.webp',
                 image: origin + '/og-image.jpg',
               }),
             }}
