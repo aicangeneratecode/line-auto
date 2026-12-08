@@ -1,0 +1,58 @@
+.items details {
+  position: relative;
+}
+
+.items details::before {
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  content: '';
+  background: linear-gradient(90deg, #d990fc, transparent 85%);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.items details[open]::before {
+  transform: scaleX(1);
+}
+
+.items summary:focus-visible {
+  outline: 2px solid #d990fc;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .items details::before,
+  .items summary svg {
+    transition: transform 220ms ease-out;
+  }
+
+  .items details[open] p {
+    animation: answer-in 200ms ease-out;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .items details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 220ms ease-out, content-visibility 220ms allow-discrete;
+    }
+
+    .items details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
