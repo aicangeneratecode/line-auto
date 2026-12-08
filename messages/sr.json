@@ -21,6 +21,9 @@
       "title": "Faze rada",
       "subtitle": "Svaka faza – garancija savršenog rezultata",
       "items": [
+        {"id": "5", "question": "Koliko košta farbanje branika, blatobrana ili vrata u Beogradu?", "answer": "Cena zavisi od stanja dela. Ogrebotina u laku, pukotina na plastici i udubljenje na limu zahtevaju različitu pripremu. Za okvirnu procenu pošaljite fotografiju celog dela i krupan kadar oštećenja na dnevnom svetlu. Obim radova utvrđujemo nakon pregleda."},
+        {"id": "6", "question": "Da li se ogrebotine mogu ukloniti poliranjem ili je potrebno farbanje?", "answer": "Poliranje karoserije može da ukloni plitke tragove u završnom laku. Ako se vidi podloga ili metal, poliranje ne može da vrati boju. Tada procenjujemo pripremu i farbanje oštećenog dela."},
+        {"id": "7", "question": "Može li da se ofarba samo jedan deo automobila?", "answer": "Da. Možemo posebno da ofarbamo branik, vrata, blatobran ili haubu. Nijansu upoređujemo sa susednim delovima i pri pregledu utvrđujemo da li je potreban prelaz boje."},
         {
           "id": "01",
           "title": "Pregled i priprema površine",
@@ -192,8 +195,8 @@
       }
     },
     "metadata": {
-      "title": "Auto limar i farbanje automobila u Beogradu | Line Auto",
-      "description": "Limarski radovi, popravka branika, mešanje boje i farbanje u Beogradu. Pogledajte radove radionice Line Auto i pošaljite fotografije za procenu. Bore Stankovića 6lj.",
+      "title": "Farbanje automobila i limarski radovi u Beogradu | Line Auto",
+      "description": "Farbanje celog automobila ili pojedinačnih delova, ispravljanje udubljenja, popravka branika, mešanje boje i poliranje karoserije. Pošaljite slike za procenu.",
       "keywords": "farbanje automobila Beograd, karoserijski popravak Beograd, auto servis Beograd, ispravljanje limarije, poliranje, uklanjanje ogrebotina, farbanje automobila Beograd, odabir boje, popravka karoserije, auto limar Beograd, karoserijski servis Beograd",
       "ogTitle": "LINE AUTO – Karoserijski popravak i farbanje automobila u Beogradu",
       "ogDescription": "Profesionalni karoserijski popravak, farbanje, ispravljanje limarije. Garancija, savremena oprema.",
@@ -205,7 +208,7 @@
       "back": "Početna strana"
     },
   "restoration": {
-  "location": "Limarija i farbanje · Beograd",
+  "location": "Farbanje automobila i limarski radovi u Beogradu",
   "section": "Popravka automobila",
   "estimate": "Procena na osnovu fotografija",
   "call": "Pozovite nas",

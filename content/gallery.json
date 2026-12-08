@@ -3,6 +3,7 @@
     "id": "3923430698:21",
     "channelId": "3923430698",
     "post": 21,
+    "services": ["limarija", "farbanje"],
     "href": "https://t.me/Line_Auto_LimarLab/21",
     "title": {
       "ru": "Volvo · заднее крыло",
@@ -44,6 +45,7 @@
     "id": "3923430698:25",
     "channelId": "3923430698",
     "post": 25,
+    "services": [],
     "href": "https://t.me/Line_Auto_LimarLab/25",
     "title": {
       "ru": "Крышка багажника",
@@ -93,6 +95,7 @@
     "id": "3923430698:52",
     "channelId": "3923430698",
     "post": 52,
+    "services": ["farbanje"],
     "href": "https://t.me/Line_Auto_LimarLab/52",
     "title": {
       "ru": "Подготовка заднего крыла",

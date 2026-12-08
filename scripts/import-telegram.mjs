@@ -123,6 +123,7 @@ for (const entry of selection.works) {
     id,
     channelId: channel,
     post: entry.post,
+    services: entry.services ?? updated.get(id)?.services ?? [],
     href: "https://t.me/" + selection.username + "/" + entry.post,
     title: entry.title,
     description: entry.description,

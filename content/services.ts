@@ -1,8 +1,8 @@
 export const services = [
   {
     slug: "limarija", image: "/shop/body.webp",
-    ru: ["Кузовной ремонт", "Восстанавливаем форму деталей и геометрию кузова.", "После удара проверьте, ровно ли закрывается дверь и одинаковы ли зазоры по краям крыла. Сфотографируйте место удара и соседние детали: по одному крупному плану сложно понять, как сместилась панель.", "При осмотре мастер проверит контур детали, кромки и прилегание соседних панелей. После этого можно обсудить рихтовку, подготовку поверхности и окраску."],
-    sr: ["Limarski radovi", "Ispravljamo oštećene delove i vraćamo geometriju karoserije.", "Posle udarca obratite pažnju na to kako se vrata zatvaraju i da li je zazor uz blatobran ravnomeran. Pošaljite fotografiju mesta udarca i susednih delova kako bismo videli gde je lim promenio oblik.", "U radionici pregledamo konture, ivice i spojeve panela. Na osnovu pregleda dogovaramo ispravljanje lima, pripremu površine i farbanje."],
+    ru: ["Кузовной ремонт", "Выправляем вмятины и восстанавливаем форму кузовных деталей после удара.", "После удара проверьте, ровно ли закрывается дверь и одинаковы ли зазоры по краям крыла. Сфотографируйте место удара и соседние детали: по одному крупному плану сложно понять, как сместилась панель.", "При осмотре мастер проверит контур детали, кромки и прилегание соседних панелей. После этого можно обсудить рихтовку, подготовку поверхности и окраску."],
+    sr: ["Limarski radovi", "Ispravljamo udubljenja i vraćamo oblik delovima karoserije posle sudara.", "Posle udarca obratite pažnju na to kako se vrata zatvaraju i da li je zazor uz blatobran ravnomeran. Pošaljite fotografiju mesta udarca i susednih delova kako bismo videli gde je lim promenio oblik.", "U radionici pregledamo konture, ivice i spojeve panela. Na osnovu pregleda dogovaramo ispravljanje lima, pripremu površine i farbanje."],
   },
   {
     slug: "mesanje-boje", image: "/images/car_paint2.webp",
@@ -16,8 +16,8 @@ export const services = [
   },
   {
     slug: "poliranje", image: "/images/step-8.webp",
-    ru: ["Полировка", "Доводим покрытие до ровного блеска.", "Если на лаке заметны мелкие царапины или матовый участок, снимите его при рассеянном свете и под углом, при котором виден дефект.", "Мастер осмотрит состояние лака и глубину следа. Полировка подходит для части поверхностных дефектов. Если виден грунт или металл, обсудим восстановление покрытия."],
-    sr: ["Poliranje", "Završnom obradom vraćamo sjaj laku.", "Ako primetite sitne ogrebotine ili mat deo na laku, fotografišite površinu na dnevnom svetlu i iz ugla iz kog se oštećenje najbolje vidi.", "U radionici procenjujemo stanje laka i dubinu ogrebotine. Poliranje može da ublaži površinske tragove. Ako se vidi podloga ili metal, razgovaraćemo o obnovi premaza."],
+    ru: ["Полировка", "Полируем кузов, чтобы убрать мелкие царапины на лаке и вернуть блеск.", "Если на лаке заметны мелкие царапины или матовый участок, снимите его при рассеянном свете и под углом, при котором виден дефект.", "Мастер осмотрит состояние лака и глубину следа. Полировка подходит для части поверхностных дефектов. Если виден грунт или металл, обсудим восстановление покрытия."],
+    sr: ["Poliranje", "Poliranjem karoserije uklanjamo sitne površinske ogrebotine i vraćamo sjaj laku.", "Ako primetite sitne ogrebotine ili mat deo na laku, fotografišite površinu na dnevnom svetlu i iz ugla iz kog se oštećenje najbolje vidi.", "U radionici procenjujemo stanje laka i dubinu ogrebotine. Poliranje može da ublaži površinske tragove. Ako se vidi podloga ili metal, razgovaraćemo o obnovi premaza."],
   },
   {
     slug: "farbanje", image: "/shop/paint.webp",

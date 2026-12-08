@@ -5,7 +5,7 @@
   --aubergine: #300346;
   --midnight: #160122;
 }
-.repair-copy h1 em {
+.repair-stage-title em {
   color: #f4e8fa;
 }
 .repair-screen[data-stage="0"] h1 em {
@@ -451,7 +451,7 @@
       #100d12 94%
     );
   }
-  .repair-copy h1 {
+  .repair-stage-title {
     font-size: clamp(37px, 9.8vw, 60px);
   }
   .repair-copy .btn-call {
@@ -748,3 +748,5 @@
   .contact-info .display-heading em { display: inline; }
   .contact-map-panel .workshop-map { height: clamp(165px, 44vw, 235px); }
 }
+
+.workshop-intro { max-width: 66ch; margin: 1rem 0 2rem; line-height: 1.6; }

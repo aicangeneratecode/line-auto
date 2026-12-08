@@ -109,8 +109,8 @@ export function Hero({ children }: { children: React.ReactNode }) {
         <div className="repair-shade" />
         <div className="repair-inner page-width">
           <div className="repair-copy">
-            <p className="kicker"><i />{t('location')}</p>
-            <h1><span>{stages[active].title}</span><em>{stages[active].accent}</em></h1>
+            <h1 className="kicker"><i />{t('location')}</h1>
+            <p className="repair-stage-title"><span>{stages[active].title}</span><em>{stages[active].accent}</em></p>
             <div className="repair-details">{stages.map((stage, i) => (
               <p key={stage.label} className="repair-detail" aria-hidden={i !== active}>{stage.detail}</p>
             ))}</div>
