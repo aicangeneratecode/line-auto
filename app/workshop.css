@@ -689,3 +689,35 @@
   .footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; }
   .footer-socials { margin: 0; }
 }
+.light-image video { display:block; width:100%; height:100%; max-height:70svh; object-fit:contain; }
+.work-card-video .work-open { aspect-ratio: 9 / 16; }
+@media (max-width: 720px) {
+  .work-card-video { flex-basis: min(70%, 34svh); }
+}
+.light-image video { max-height: 100%; }
+.video-original { position: relative; display: grid; place-items: center; height: 100%; max-width: 100%; aspect-ratio: 9/16; overflow: hidden; }
+.video-original img { position: absolute; inset: 0; object-fit: contain; }
+.video-original span { position: relative; padding: .65em 1em; background: #17121de8; border-radius: 2em; }
+.swipe-nav button:disabled { opacity: .35; cursor: default; }
+.light-bottom > a:only-child { margin-inline: auto; }
+
+.contact-layout { align-items: center; }
+.contact-info { min-width: 0; }
+.contact-info address { gap: 20px; }
+.contact-location { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: baseline; gap: 12px 14px; }
+.contact-location svg { color: #caaed5; align-self: start; margin-top: 3px; }
+.contact-location small { display: block; margin-top: 2px; color: #bdb4c2; font-size: .85rem; }
+.contact-direct { display: grid; justify-items: start; gap: 4px; padding-top: 16px; border-top: 1px solid #ffffff24; }
+.contact-phone { font-size: clamp(1.45rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -.045em; }
+.contact-email { color: #cbbfce; font-size: .95rem; }
+.contact-info a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.contact-map-panel { overflow: hidden; border: 1px solid #ffffff28; border-radius: 8px; background: #19151d; }
+.contact-map-panel .workshop-map { height: clamp(240px, 26vw, 360px); border-radius: 0; }
+.contact-map-panel .workshop-map img, .contact-map-panel iframe { filter: saturate(.62); }
+.contact-directions { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 46px; padding: 10px 16px; font-size: .92rem; font-weight: 600; }
+.contact-directions svg { color: #d4a8e4; }
+@media (max-width: 720px) {
+  .contact-layout { gap: 22px; }
+  .contact-info .display-heading em { display: inline; }
+  .contact-map-panel .workshop-map { height: clamp(165px, 44vw, 235px); }
+}
