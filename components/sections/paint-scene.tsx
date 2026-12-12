@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
@@ -59,7 +60,7 @@ export function PaintScene() {
         <Image fill unoptimized sizes="100vw" src="/paint-scene/primer.webp" alt="" />
         <Image fill unoptimized sizes="100vw" className="coat-finish" src="/paint-scene/gloss.webp" alt="" />
         <div className="coat-content">
-          <a className="section-label" href={`/${sr ? "sr" : "ru"}/services/farbanje`}>{label} ↗</a>
+          <a className="section-label" href={`/${sr ? "sr" : "ru"}/services/popravka-branika`}>{label} <ArrowUpRight size={14} aria-hidden="true" /></a>
           <h3 className="display-heading">{titles[Number(finished)]} <em>{finishes[Number(finished)]}</em></h3>
           <div className="coat-switch" role="group" aria-label={label}>
             {labels.map((text, index) => <button key={text} type="button" aria-pressed={finished === Boolean(index)} onClick={() => select(index)}>{text}</button>)}

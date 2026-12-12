@@ -21,9 +21,6 @@
       "title": "Faze rada",
       "subtitle": "Svaka faza – garancija savršenog rezultata",
       "items": [
-        {"id": "5", "question": "Koliko košta farbanje branika, blatobrana ili vrata u Beogradu?", "answer": "Cena zavisi od stanja dela. Ogrebotina u laku, pukotina na plastici i udubljenje na limu zahtevaju različitu pripremu. Za okvirnu procenu pošaljite fotografiju celog dela i krupan kadar oštećenja na dnevnom svetlu. Obim radova utvrđujemo nakon pregleda."},
-        {"id": "6", "question": "Da li se ogrebotine mogu ukloniti poliranjem ili je potrebno farbanje?", "answer": "Poliranje karoserije može da ukloni plitke tragove u završnom laku. Ako se vidi podloga ili metal, poliranje ne može da vrati boju. Tada procenjujemo pripremu i farbanje oštećenog dela."},
-        {"id": "7", "question": "Može li da se ofarba samo jedan deo automobila?", "answer": "Da. Možemo posebno da ofarbamo branik, vrata, blatobran ili haubu. Nijansu upoređujemo sa susednim delovima i pri pregledu utvrđujemo da li je potreban prelaz boje."},
         {
           "id": "01",
           "title": "Pregled i priprema površine",
@@ -98,6 +95,9 @@
       "title": "Često postavljana pitanja",
       "subtitle": "Sve što ste želeli da znate",
       "items": [
+        {"id": "5", "question": "Koliko košta farbanje branika, blatobrana ili vrata u Beogradu?", "answer": "Cena zavisi od stanja dela. Ogrebotina u laku, pukotina na plastici i udubljenje na limu zahtevaju različitu pripremu. Za okvirnu procenu pošaljite fotografiju celog dela i krupan kadar oštećenja na dnevnom svetlu. Obim radova utvrđujemo nakon pregleda."},
+        {"id": "6", "question": "Da li se ogrebotine mogu ukloniti poliranjem ili je potrebno farbanje?", "answer": "Poliranje karoserije može da ukloni plitke tragove u završnom laku. Ako se vidi podloga ili metal, poliranje ne može da vrati boju. Tada procenjujemo pripremu i farbanje oštećenog dela."},
+        {"id": "7", "question": "Može li da se ofarba samo jedan deo automobila?", "answer": "Da. Možemo posebno da ofarbamo branik, vrata, blatobran ili haubu. Nijansu upoređujemo sa susednim delovima i pri pregledu utvrđujemo da li je potreban prelaz boje."},
         {
           "id": "01",
           "question": "Koliko vremena traje farbanje automobila?",
@@ -210,7 +210,7 @@
   "restoration": {
   "location": "Farbanje automobila i limarski radovi u Beogradu",
   "section": "Popravka automobila",
-  "estimate": "Procena na osnovu fotografija",
+  "estimate": "Procena po fotografiji",
   "call": "Pozovite nas",
   "process": "Tok popravke",
   "scroll": "Pomerite nadole",

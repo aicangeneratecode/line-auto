@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { PaintScene } from "./paint-scene";
@@ -18,9 +19,12 @@ export function Workshop() {
         </h2>
         <p className="workshop-intro">
           {sr
-            ? "Farbamo ceo automobil ili pojedinačne delove u komori. Ako su oštećeni branik, vrata ili blatobran, prvo proveravamo da li je potrebno ispravljanje lima. Zatim pripremamo podlogu, mešamo boju prema susednim panelima i nanosimo boju i lak."
-            : "Красим автомобиль целиком или по деталям в покрасочной камере. Если повреждены бампер, дверь или крыло, сначала проверяем, нужна ли рихтовка. Затем готовим поверхность, подбираем оттенок по соседним деталям и наносим краску и лак."}
+            ? "U radionici u Makišu, na Čukarici, farbamo cele automobile i pojedinačne delove u komori. Auto-limar prvo proverava da li treba ispraviti lim. Zatim lakirer priprema površinu i usklađuje nijansu sa susednim delovima."
+            : "В мастерской в районе Макиш (Чукарица) красим автомобили целиком и по деталям в покрасочной камере. Если дверь или крыло помяты, сначала проверяем, нужна ли рихтовка. Затем готовим поверхность и подбираем оттенок по соседним деталям."}
         </p>
+        <a className="under-link paint-service-link" href={`/${lang}/services/farbanje`}>
+          {sr ? "Farbanje automobila" : "Покраска автомобиля"} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
         <PaintScene />
         <div className="workshop-services">
           {services.filter(s => s.slug !== "farbanje").map((s) => (

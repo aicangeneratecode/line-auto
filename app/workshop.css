@@ -749,4 +749,30 @@
   .contact-map-panel .workshop-map { height: clamp(165px, 44vw, 235px); }
 }
 
-.workshop-intro { max-width: 66ch; margin: 1rem 0 2rem; line-height: 1.6; }
+.workshop-intro { max-width: 66ch; margin: 1rem 0 .5rem; line-height: 1.6; }
+
+.paint-service-link { min-height: 44px; font-size: 1rem; font-weight: 600; }
+.related-services { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.related-services .under-link { min-height: 44px; font-size: .95rem; }
+.related-services a:hover, .paint-service-link:hover { color: #e7afff; }
+.detail-page h1 { text-wrap: balance; overflow-wrap: anywhere; }
+.repair-actions { flex-wrap: nowrap; }
+.repair-actions .btn-call { flex-shrink: 0; }
+@media (min-width: 721px) and (max-width: 1024px) {
+  .repair-actions { gap: 8px; }
+  .repair-actions .btn-primary, .repair-actions .btn-call { padding-inline: 10px; font-size: 12px; }
+}
+@media (max-width: 720px) {
+  .repair-actions .btn-primary { padding-inline: clamp(9px, 3vw, 20px); }
+  .detail-page h1 { font-size: clamp(32px, 9.5vw, 46px); }
+  .detail-grid img { aspect-ratio: 3/2; object-fit: cover; }
+}
+@media (max-width: 540px) {
+  .repair-stage-title span, .repair-stage-title em { display: block; }
+  .repair-stage-title span { margin-right: 0; }
+  .repair-detail { max-width: none; min-height: 4.2em; }
+  .kicker { min-height: 3em; }
+}
+@media (max-width: 359px) {
+  .repair-actions .btn-primary, .repair-actions .btn-call { padding-inline: 7px; gap: 5px; }
+}

@@ -7,6 +7,7 @@ import { hasLocale } from 'next-intl';
 import '../globals.css';
 import '../restoration.css';
 import '../workshop.css';
+import { ContactClicks } from '@/components/contact-clicks';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { COMPANY } from '@/lib/config/company';
@@ -48,7 +49,8 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
       </head>
 
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={{ restoration: messages.restoration, workshop: messages.workshop }}>
+          <ContactClicks locale={locale} />
           <Header />
           <main>{children}</main>
           <Footer />
@@ -61,6 +63,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                 '@type': 'AutoBodyShop',
                 '@id': origin + '/#workshop',
                 name: COMPANY.name,
+                alternateName: 'LINE-AUTO',
                 hasMap: COMPANY.googleMaps,
                 sameAs: [COMPANY.telegram],
                 areaServed: { '@type': 'City', name: 'Beograd' },

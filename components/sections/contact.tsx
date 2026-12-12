@@ -83,6 +83,7 @@ export function Contact() {
     if (lock.current) return;
     const form = e.currentTarget,
       data = new FormData(form);
+    data.set("locale", sr ? "sr" : "ru");
     photos.forEach((p) => data.append("photos", p.file));
     lock.current = true;
     setBusy(true);

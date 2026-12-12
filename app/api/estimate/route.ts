@@ -1,3 +1,4 @@
+import { recordContact } from "@/lib/contact-events";
 import { Resend } from "resend";
 import { COMPANY } from "@/lib/config/company";
 import sharp from "sharp";
@@ -139,6 +140,8 @@ export async function POST(req: Request) {
     }
     if (!message?.id) throw Error("Unconfirmed email");
     receipts.set(key, { state: "sent", until: now + 3600000 });
+    const locale = data.get("locale");
+    recordContact("estimate_sent", locale === "ru" || locale === "sr" ? locale : "unknown");
     return reply("sent", 200);
   } catch {
     if (dispatched) {
