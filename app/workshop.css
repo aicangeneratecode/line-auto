@@ -776,3 +776,10 @@
 @media (max-width: 359px) {
   .repair-actions .btn-primary, .repair-actions .btn-call { padding-inline: 7px; gap: 5px; }
 }
+
+.map-links { display: flex; flex-wrap: wrap; }
+.map-links a { flex: 1 1 230px; }
+.map-links a:first-child { background: #7218cb; color: white; }
+.map-links a:first-child svg { color: white; }
+.map-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.map-links a:focus-visible { outline-offset: -4px; }

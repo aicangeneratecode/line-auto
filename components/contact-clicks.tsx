@@ -1,5 +1,6 @@
 'use client';
 
+import { COMPANY } from '@/lib/config/company';
 import { useEffect } from 'react';
 
 export function ContactClicks({ locale }: { locale: 'ru' | 'sr' }) {
@@ -11,6 +12,8 @@ export function ContactClicks({ locale }: { locale: 'ru' | 'sr' }) {
       // Telegram portfolio links are not estimate requests. Ignore the private draft query.
       const event = link.protocol === 'tel:' ? 'phone_click'
         : link.hostname === 't.me' && link.pathname === '/odin_srb' ? 'telegram_click'
+        : link.href === COMPANY.directions ? 'directions_click'
+        : link.href === COMPANY.googleMaps ? 'maps_click'
         : link.hostname === 'wa.me' ? 'whatsapp_click' : null;
       if (!event) return;
       void fetch(`/api/contact-click?event=${event}&locale=${locale}`, {

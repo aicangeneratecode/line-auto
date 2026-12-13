@@ -107,7 +107,9 @@ export default async function ServicePage({ params }: Props) {
         <h3>{sr ? 'Šta da fotografišete' : 'Что сфотографировать'}</h3><p>{copy[2]}</p>
         <h3>{sr ? 'Pregled u radionici' : 'Осмотр в мастерской'}</h3><p>{copy[3]}</p>
         <a className="btn-primary" href={`/${locale}#estimate`}>{sr ? 'Pošaljite fotografije za procenu' : 'Отправить фото для оценки'} <ArrowUpRight size={16} /></a>
-        <a className="under-link" href={`/${locale}#contact`}>Bore Stankovića 6lj, Beograd</a>
+        <a className="under-link" href={COMPANY.directions} target="_blank" rel="noreferrer">
+          {sr ? 'Putanja do radionice' : 'Маршрут до мастерской'} · Bore Stankovića 6lj <ArrowUpRight size={16} />
+        </a>
       </div>
     </section>
     <nav aria-labelledby="related-services">

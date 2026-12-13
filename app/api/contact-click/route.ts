@@ -8,7 +8,7 @@ export function POST(request: Request) {
   }
   const event = url.searchParams.get('event');
   const locale = url.searchParams.get('locale');
-  if ((event !== 'phone_click' && event !== 'telegram_click' && event !== 'whatsapp_click') ||
+  if ((event !== 'phone_click' && event !== 'telegram_click' && event !== 'whatsapp_click' && event !== 'maps_click' && event !== 'directions_click') ||
       (locale !== 'ru' && locale !== 'sr')) {
     return new Response(null, { status: 400 });
   }

@@ -7,6 +7,7 @@ import { hasLocale } from 'next-intl';
 import '../globals.css';
 import '../restoration.css';
 import '../workshop.css';
+import { services } from '@/content/services';
 import { ContactClicks } from '@/components/contact-clicks';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
@@ -65,15 +66,28 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[lo
                 name: COMPANY.name,
                 alternateName: 'LINE-AUTO',
                 hasMap: COMPANY.googleMaps,
-                sameAs: [COMPANY.telegram],
+                sameAs: [COMPANY.telegram, COMPANY.googleMaps],
                 areaServed: { '@type': 'City', name: 'Beograd' },
+                hasOfferCatalog: {
+                  '@type': 'OfferCatalog',
+                  name: locale === 'sr' ? 'Usluge radionice' : 'Услуги мастерской',
+                  itemListElement: services.map(service => ({
+                    '@type': 'Offer',
+                    itemOffered: {
+                      '@type': 'Service',
+                      '@id': origin + '/' + locale + '/services/' + service.slug + '#service',
+                      name: service[locale][0],
+                      url: origin + '/' + locale + '/services/' + service.slug,
+                    },
+                  })),
+                },
                 telephone: COMPANY.phoneLink,
                 email: COMPANY.email,
                 address: {
                   '@type': 'PostalAddress',
                   streetAddress: 'Bore Stankovića 6lj',
                   postalCode: '11030',
-                  addressLocality: 'Belgrade',
+                  addressLocality: 'Beograd',
                   addressCountry: 'RS',
                 },
                 openingHoursSpecification: [{

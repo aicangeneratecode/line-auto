@@ -284,7 +284,7 @@ export function Contact() {
               <MapPin size={19} aria-hidden="true" />
               <a href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
                 Bore Stankovića 6lj
-                <small>11030 Beograd</small>
+                <small>Makiš · Čukarica · 11030 Beograd</small>
               </a>
               <Clock3 size={18} aria-hidden="true" />
               <span>{l("Пн–Сб", "Pon–sub")} · 09:00–18:00</span>
@@ -313,10 +313,16 @@ export function Contact() {
           allowFullScreen
         />}
           </div>
-          <a className="contact-directions" href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
-            {l("Открыть в Google Картах", "Otvori u Google mapama")}
+          <div className="map-links">
+          <a className="contact-directions" href={COMPANY.directions} target="_blank" rel="noreferrer">
+            {l("Построить маршрут", "Prikaži putanju")}
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
+          <a className="contact-directions" href={COMPANY.googleMaps} target="_blank" rel="noreferrer">
+            {l("Карточка в Google Картах", "Otvori u Google mapama")}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          </div>
         </div>
       </section>
     </>
