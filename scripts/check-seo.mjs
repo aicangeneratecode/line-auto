@@ -54,7 +54,14 @@ async function check(url) {
   }
   const types = find(doc, 'script', a => a.type === 'application/ld+json').map(n => JSON.parse(text(n))['@type']);
   assert.ok(types.includes('AutoBodyShop'), pathname);
-  if (section === 'services') assert.ok(types.includes('Service'), pathname);
+  if (section === 'services') {
+    assert.ok(types.includes('Service'), pathname);
+    const [article] = find(doc, 'article');
+    assert.ok(find(article, 'section', a => a.id === 'price').length, pathname + ' pricing');
+    assert.ok(find(article, 'details').length >= 2, pathname + ' service FAQ');
+    assert.ok(find(article, 'a', a => a.href === '/' + lang + '#estimate').length, pathname + ' estimate');
+    assert.ok(find(article, 'a', a => a.href?.startsWith('tel:')).length, pathname + ' phone');
+  }
   const links = find(doc, 'a', a => a.href?.startsWith('/')).map(a => a.attribs.href.split('#')[0]);
   for (const link of links) assert.ok(urls.includes(canonical + link), pathname + ' → ' + link);
   if (!section) {

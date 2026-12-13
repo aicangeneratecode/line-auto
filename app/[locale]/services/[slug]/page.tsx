@@ -1,4 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
+import { guides } from '@/content/service-guides';
+import { COMPANY } from '@/lib/config/company';
+import styles from './service.module.css';
+import { ArrowUpRight, Plus, Phone } from 'lucide-react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { services } from '@/content/services';
@@ -33,30 +36,80 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const { locale, service, copy, sr } = await details(params);
   const url = origin + '/' + locale + '/services/' + service.slug;
+  const guide = guides[service.slug][locale];
   const examples = works.filter(work => work.services.includes(service.slug));
   const nearby = services.filter(item => related[service.slug].includes(item.slug));
-  return <article className="page-width detail-page">
+  return <article className={`page-width detail-page ${styles.page}`}>
     <JsonLd data={{
       '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service',
       url, name: copy[0], description: service.description[locale], image: origin + service.image,
       provider: { '@id': origin + '/#workshop' },
       areaServed: { '@type': 'City', name: 'Beograd' },
     }} />
-    <a className="under-link" href={`/${locale}#about`}>{sr ? 'Sve usluge' : 'Все услуги'}</a>
-    <h1 className="display-heading">{copy[0]} <em>{sr ? 'u Beogradu.' : 'в Белграде.'}</em></h1>
-    <div className="detail-grid">
-      <Image src={service.image} alt={copy[0]} width={service.width} height={service.height} loading="eager" sizes="(max-width:720px) 90vw, 45vw" />
-      <div><p>{copy[1]}</p><h2>{sr ? 'Šta da fotografišete' : 'Что сфотографировать'}</h2><p>{copy[2]}</p>
-        <h2>{sr ? 'Pregled u radionici' : 'Осмотр в мастерской'}</h2><p>{copy[3]}</p>
-        <a className="btn-primary" href={`/${locale}#estimate`}>{sr ? 'Pošaljite fotografije za procenu' : 'Отправить фото для оценки'}</a>
+    <header className={styles.hero}>
+      <div>
+        <a className="section-label" href={`/${locale}#about`}>{sr ? 'Sve usluge' : 'Все услуги'}</a>
+        <h1 className="display-heading">{copy[0]} <em>{sr ? 'u Beogradu' : 'в Белграде'}</em></h1>
+        <p>{copy[1]}</p>
+        <div className={styles.actions}>
+          <a className="btn-primary" href={`/${locale}#estimate`}>{sr ? 'Procena po fotografiji' : 'Оценить по фото'} <ArrowUpRight size={17} /></a>
+          <a className="btn-call" href={'tel:' + COMPANY.phoneLink}><Phone size={16} /> {sr ? 'Pozovite nas' : 'Позвонить'}</a>
+        </div>
+      </div>
+      <Image src={service.image} alt={copy[0]} width={service.width} height={service.height} loading="eager" sizes="(max-width:760px) 90vw, 45vw" />
+    </header>
+    <section className={styles.block}>
+      <h2>{guide.heading}</h2>
+      <div className={styles.cases}>
+        {guide.cases.map(([name, detail], i) => <div key={name}>
+          <span aria-hidden="true">0{i + 1}</span>
+          <h3>{name}</h3><p>{detail}</p>
+        </div>)}
+      </div>
+    </section>
+    <section className={styles.split} id="price">
+      <h2>{sr ? 'Cena i rok' : 'Стоимость и сроки'}</h2>
+      <div><p>{guide.cost}</p><p>{guide.timing}</p></div>
+    </section>
+    {examples.length > 0 && <section className={styles.block}>
+      <h2>{sr ? 'Radovi iz naše radionice' : 'Работы мастерской'}</h2>
+      {examples.map(work => <a key={work.post} className={styles.project} href={`/${locale}/works/${work.post}`}>
+        <div className={styles.photos}>
+          {work.photos.filter(photo => photo.stage === 'process' || photo.id === work.cover || work.photos.length === 2).map(photo =>
+            <Image key={photo.id} src={photo.src} width={photo.width} height={photo.height} sizes="(max-width:760px) 46vw, 25vw"
+              alt={work.title[locale] + (photo.stage === 'after' ? (sr ? ' posle farbanja' : ' после окраски') : (sr ? ' tokom pripreme' : ' в процессе подготовки'))} />
+          )}
+        </div>
+        <div><h3>{work.title[locale]} <ArrowUpRight size={19} /></h3><p>{work.description[locale]}</p></div>
+      </a>)}
+    </section>}
+    {service.slug === 'popravka-branika' && <section className={styles.block}>
+      <h2>{sr ? 'Ivica branika pre i posle popravke' : 'Кромка бампера до и после ремонта'}</h2>
+      <div className={styles.photos}>
+        {(['before', 'after'] as const).map((stage, i) => <figure key={stage}>
+          <Image src={`/images/${stage}-bumper.webp`} width={960} height={460} sizes="46vw"
+            alt={sr ? 'Crveni branik uz zadnji točak' : 'Красный бампер у заднего колеса'} />
+          <figcaption>{i ? (sr ? 'Posle farbanja' : 'После окраски') : (sr ? 'Pre farbanja' : 'До окраски')}</figcaption>
+        </figure>)}
+      </div>
+    </section>}
+    <section className={styles.split}>
+      <h2>{sr ? 'Česta pitanja' : 'Частые вопросы'}</h2>
+      <div>
+        {guide.questions.map(([question, answer]) => <details key={question}>
+          <summary>{question}<Plus size={20} aria-hidden="true" /></summary><p>{answer}</p>
+        </details>)}
+      </div>
+    </section>
+    <section className={styles.split}>
+      <h2>{sr ? 'Procena popravke' : 'Оценка в Line Auto'}</h2>
+      <div>
+        <h3>{sr ? 'Šta da fotografišete' : 'Что сфотографировать'}</h3><p>{copy[2]}</p>
+        <h3>{sr ? 'Pregled u radionici' : 'Осмотр в мастерской'}</h3><p>{copy[3]}</p>
+        <a className="btn-primary" href={`/${locale}#estimate`}>{sr ? 'Pošaljite fotografije za procenu' : 'Отправить фото для оценки'} <ArrowUpRight size={16} /></a>
         <a className="under-link" href={`/${locale}#contact`}>Bore Stankovića 6lj, Beograd</a>
       </div>
-    </div>
-    {examples.length > 0 && <section>
-      <h2>{sr ? 'Primeri iz naše radionice' : 'Примеры из нашей мастерской'}</h2>
-      <ul>{examples.map(work => <li key={work.post}><a className="under-link"
-        href={`/${locale}/works/${work.post}`}>{work.title[locale]}</a></li>)}</ul>
-    </section>}
+    </section>
     <nav aria-labelledby="related-services">
       <h2 id="related-services">{sr ? 'Povezane usluge' : 'Связанные услуги'}</h2>
       <ul className="related-services">
